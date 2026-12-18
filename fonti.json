@@ -1,0 +1,16 @@
+{
+ "_nota": "Per ogni comune: 'pagine' = pagine ufficiali (comune, città metropolitana, regione) dove sono pubblicati l'accordo territoriale e i suoi allegati; 'file' = indirizzi diretti dei PDF. Per aggiungere un comune basta una nuova voce con il codice Istat.",
+ "001272": {"comune": "Torino", "pagine": ["https://comune.torino.it/affitti/"], "file": ["https://comune.torino.it/affitti/pdf/Accordo Territoriale depositato in data 15_04_2024 testo base.pdf"]},
+ "015146": {"comune": "Milano", "pagine": ["https://www.comune.milano.it/aree-tematiche/casa/affitto-accessibile/canone-concordato", "https://www.comune.milano.it/en/aree-tematiche/casa/affitto-accessibile/canone-concordato"], "file": []},
+ "037006": {"comune": "Bologna", "pagine": ["https://www.cittametropolitana.bo.it/sanitasociale/politiche_abitative/politiche_abitative_canone_concordato"], "file": []},
+ "022205": {"comune": "Trento", "pagine": [], "file": ["https://www.comune.trento.it/ocmultibinary/download/5826/123474/8/037de6b39dd442f284074e786dbc6d42.pdf/file/Accordo%2BCanone%2BConcordato%2B2025-27_versione%2Baccessibile.pdf", "https://www.comune.trento.it/ocmultibinary/download/5826/123474/8/36b20a798c01f14c0ee8331686080c08.pdf/file/Regolamento%2BUnico%2BCanone%2BConcordato%2Bversione%2Baccessibile.pdf"]},
+ "080063": {"comune": "Reggio Calabria", "pagine": [], "file": ["https://www.regione.calabria.it/wp-content/uploads/2025/12/Accordo_territoriale_e_allegati.pdf"]},
+ "102047": {"comune": "Vibo Valentia", "pagine": [], "file": ["https://amministrazione-trasparente.comune.vibovalentia.vv.it/sites/default/files/accordo_territoriale_vv_e_allegati.pdf"]},
+ "090064": {"comune": "Sassari", "pagine": [], "file": ["https://comune.sassari.it/.galleries/doc-documenti/Contratti-Agevolati.pdf"]},
+ "052022": {"comune": "Poggibonsi (e comuni della Valdelsa senese)", "pagine": [], "file": ["https://poggibonsi-api.municipiumapp.it/s3/5312/allegati/sostegno-abitativo/accordo-territoriale-locazioni-abitative/accordo-territoriale-locazione-abitativa.pdf"]},
+ "094023": {"comune": "Isernia", "pagine": [], "file": ["https://isernia-api.municipiumapp.it/s3/3372/allegati/locazione/guida-ai-canoni-concordati-isernia-8-febbraio-2023_compressed.pdf"]},
+ "092009": {"comune": "Cagliari", "pagine": ["https://www.comune.cagliari.it/portale/it/canone_concordato.page"], "file": []},
+ "058091": {"comune": "Roma", "pagine": ["https://www.comune.roma.it/web/it/informazione-di-servizio.page?contentId=IDS69588"], "file": []},
+ "063049": {"comune": "Napoli", "pagine": ["https://www.comune.napoli.it/canone-concordato"], "file": []},
+ "048017": {"comune": "Firenze", "pagine": ["https://www.comune.fi.it/pagina/casa/canone-concordato"], "file": []}
+}

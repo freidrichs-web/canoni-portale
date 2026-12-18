@@ -1,0 +1,54 @@
+name: Aggiorna canoni concordati
+
+# Ogni lunedì controlla le pagine e i PDF degli accordi territoriali; scarica e rilegge solo i documenti
+# nuovi o cambiati. A mano: Actions > Aggiorna canoni concordati > Run workflow (codici Istat, vuoto = tutti).
+on:
+  schedule:
+    - cron: "13 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      comuni:
+        description: "Codici Istat separati da spazio (vuoto = tutti)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: canoni
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Dipendenze
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q poppler-utils tesseract-ocr tesseract-ocr-ita
+          pip install -r requirements.txt
+      - name: Scarica ed elabora
+        run: python aggiorna_canoni.py ${{ inputs.comuni }}
+      - name: Salva i dati
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A dati
+          if git diff --cached --quiet; then
+            echo "Nessun dato nuovo"
+            exit 0
+          fi
+          git commit -q -m "Aggiornamento accordi $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q && exit 0
+            sleep 10
+          done
+          exit 1

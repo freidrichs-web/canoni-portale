@@ -1,0 +1,30 @@
+# canoni-portale
+
+Accordi territoriali per i contratti d'affitto a **canone concordato** (legge 431/1998, art. 2 comma 3, e D.M. 16 gennaio 2017): testi degli accordi e fasce di oscillazione dei canoni (valori minimi e massimi in €/m² per zona) dei comuni principali.
+
+## File
+
+| File | Contenuto |
+|---|---|
+| `dati/documenti.csv` | Ogni documento scaricato: comune (codice Istat), titolo, indirizzo ufficiale, file di testo, metodo (`testo` o `ocr`), data |
+| `dati/comuni/<codice_istat>/<documento>.txt` | Testo completo dell'accordo o dell'allegato |
+| `dati/comuni/<codice_istat>/<documento>_fasce_lette.csv` | Righe che sembrano fasce di oscillazione (zona, valori letti, minimo, massimo), lette in automatico: **da verificare** |
+| `dati/fasce_verificate.csv` | Fasce controllate a mano sul testo dell'accordo, in €/m² al mese. Lo script non lo modifica mai: è il file da usare nel sito |
+| `dati/stato.json` | Impronta e dati di ogni documento letto |
+| `fonti.json` | Per ogni comune le pagine ufficiali e i PDF diretti |
+
+## Perché le fasce vanno verificate
+
+Ogni accordo è scritto in modo diverso: zone con nomi o con mappe, subfasce, valori al mese o all'anno, maggiorazioni per arredo, classe energetica o durata. La lettura automatica trova le righe con una zona e degli importi, ma solo una persona può dire con certezza quale valore vale per quale zona. Per questo i valori letti finiscono in `_fasce_lette.csv` e quelli controllati in `fasce_verificate.csv`.
+
+In uno stesso comune possono valere più accordi, firmati da associazioni diverse: tutti i documenti trovati vengono salvati.
+
+## Come funziona
+
+Per ogni comune lo script apre le pagine di `fonti.json`, cerca i link ai PDF dell'accordo e degli allegati e scarica solo quelli nuovi o cambiati. Salva il testo (con OCR in italiano se il PDF è una scansione) e prova a leggere le fasce. I PDF non restano nella repo. I siti che rifiutano i server di GitHub vengono raggiunti con proxy pubblici italiani (traffico HTTPS cifrato).
+
+Per aggiungere un comune: una nuova voce in `fonti.json` con il codice Istat, la pagina ufficiale o l'indirizzo del PDF.
+
+## Aggiornamento
+
+Il workflow gira ogni lunedì, o a mano da Actions → *Aggiorna canoni concordati* → *Run workflow*.

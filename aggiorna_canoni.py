@@ -1,0 +1,205 @@
+"""Accordi territoriali per i contratti d'affitto a canone concordato (legge 431/1998, D.M. 16/01/2017).
+
+Per ogni comune di fonti.json cerca sulle pagine ufficiali i PDF dell'accordo e dei suoi allegati,
+scarica solo quelli nuovi o cambiati, ne salva il testo (con OCR se il PDF è una scansione) e prova a
+leggere le fasce di oscillazione (valori minimi e massimi per zona). Le fasce lette in automatico vanno
+controllate: quelle verificate a mano si scrivono in dati/fasce_verificate.csv, che lo script non tocca.
+
+Uso: python aggiorna_canoni.py [codice_istat ...]   (vuoto = tutti)"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import date, datetime, timezone
+from pathlib import Path
+from urllib.parse import urljoin, urlparse, unquote
+
+import requests
+from bs4 import BeautifulSoup
+
+BASE = Path(__file__).resolve().parent
+DATI = BASE / "dati"
+STATO = DATI / "stato.json"
+OGGI = date.today()
+PAROLE_LINK = ("accordo", "canone concordato", "canone-concordato", "concordat", "allegat", "fasce", "zone",
+               "locazion", "tabell")
+HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                         "Chrome/126.0 Safari/537.36", "Accept-Language": "it-IT,it;q=0.9"}
+S = requests.Session()
+S.headers.update(HEADERS)
+PROXY_ELENCHI = (
+    "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/IT/data.txt",
+    "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport"
+    "&format=text&country=it&timeout=10000",
+)
+_proxy_host: dict[str, dict] = {}
+_proxy_elenco: list[str] = []
+
+
+def get(url: str, timeout: int = 120) -> requests.Response | None:
+    """GET diretto; se il sito rifiuta i server di GitHub prova i proxy pubblici italiani (traffico HTTPS
+    con verifica del certificato: il proxy fa solo da tunnel)."""
+    host = urlparse(url).netloc
+    for _ in range(2):
+        try:
+            r = S.get(url, timeout=timeout, proxies=_proxy_host.get(host, {}))
+            if r.status_code == 200:
+                return r
+            if r.status_code in (404, 410):
+                print(f"  non trovato ({r.status_code}): {url}")
+                return None
+        except requests.RequestException:
+            pass
+        time.sleep(3)
+    if not _proxy_elenco:
+        for u in PROXY_ELENCHI:
+            try:
+                _proxy_elenco.extend(x.strip().replace("socks5://", "socks5h://")
+                                     for x in requests.get(u, timeout=60).text.split() if "://" in x)
+            except requests.RequestException:
+                pass
+    for p in _proxy_elenco[:60]:
+        prox = {"http": p, "https": p}
+        try:
+            r = S.get(url, timeout=(8, 60), proxies=prox)
+            if r.status_code == 200:
+                _proxy_host[host] = prox
+                return r
+        except requests.RequestException:
+            continue
+    print(f"  non raggiungibile: {url}")
+    return None
+
+
+def trova_pdf(cfg: dict) -> list[dict]:
+    trovati = {u: {"url": u, "testo": unquote(Path(urlparse(u).path).name)} for u in cfg.get("file", [])}
+    for pagina in cfg.get("pagine", []):
+        r = get(pagina)
+        if r is None or "html" not in r.headers.get("Content-Type", "html"):
+            continue
+        for a in BeautifulSoup(r.text, "html.parser").find_all("a", href=True):
+            href = urljoin(r.url, a["href"].strip())
+            testo = " ".join(a.get_text(" ").split())
+            tl = (testo + " " + unquote(href)).lower()
+            pdf = href.lower().split("?")[0].endswith(".pdf") or "download" in href.lower() \
+                or "/documents/" in href.lower() or "ocmultibinary" in href.lower()
+            if pdf and any(k in tl for k in PAROLE_LINK):
+                trovati.setdefault(href, {"url": href, "testo": testo or unquote(Path(urlparse(href).path).name)})
+    return list(trovati.values())
+
+
+def testo_pdf(b: bytes) -> tuple[str, str]:
+    """Testo del PDF; se non ha testo (scansione) OCR in italiano sulle prime 40 pagine."""
+    with tempfile.TemporaryDirectory() as d:
+        pdf = Path(d) / "f.pdf"
+        pdf.write_bytes(b)
+        t = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, timeout=600).stdout \
+            .decode("utf-8", "replace")
+        if len(re.sub(r"\s", "", t)) > 500:
+            return t, "testo"
+        subprocess.run(["pdftoppm", "-r", "200", "-l", "40", "-png", str(pdf), str(Path(d) / "p")],
+                       capture_output=True, timeout=1200)
+        pezzi = []
+        for img in sorted(Path(d).glob("p*.png")):
+            pezzi.append(subprocess.run(["tesseract", str(img), "-", "-l", "ita"], capture_output=True,
+                                        timeout=300).stdout.decode("utf-8", "replace"))
+        return "\n\f".join(pezzi), "ocr"
+
+
+RE_NUM = re.compile(r"(?<![\d.,])(\d{1,3},\d{1,2})(?![\d.,])")
+RE_ZONA = re.compile(r"\b(zona|microzona|area|fascia|sub-?fascia|quartiere)\b", re.I)
+
+
+def fasce_lette(testo: str) -> list[dict]:
+    """Righe che sembrano una fascia di oscillazione: un'etichetta di zona e almeno due importi
+    (€/m² al mese tra 1 e 40, o all'anno tra 12 e 480). Da verificare sempre."""
+    righe, zona = [], ""
+    for riga in testo.splitlines():
+        r = " ".join(riga.split())
+        if not r:
+            continue
+        if RE_ZONA.search(r) and len(r) < 120 and not RE_NUM.search(r):
+            zona = r
+        nums = [float(n.replace(",", ".")) for n in RE_NUM.findall(r)]
+        mese = [n for n in nums if 1 <= n <= 40]
+        anno = [n for n in nums if 12 <= n <= 480]
+        if len(nums) >= 2 and (len(mese) >= 2 or len(anno) >= 2):
+            etichetta = re.sub(r"[\d.,€/%]+", " ", r)
+            etichetta = " ".join(etichetta.split())[:120]
+            righe.append({"zona": zona, "riga": etichetta, "valori": " ".join(f"{n:g}" for n in nums[:8]),
+                          "minimo": min(nums), "massimo": max(nums)})
+    return righe
+
+
+def nome_file(s: str) -> str:
+    s = re.sub(r"[^A-Za-z0-9]+", "_", unquote(s)).strip("_").lower()
+    return (s[:80] or "documento")
+
+
+def main() -> int:
+    fonti = {k: v for k, v in json.loads((BASE / "fonti.json").read_text(encoding="utf-8")).items()
+             if not k.startswith("_")}
+    scelti = sys.argv[1:] or list(fonti)
+    stato = json.loads(STATO.read_text(encoding="utf-8")) if STATO.exists() else {}
+    stato.setdefault("file", {})
+    for cod in scelti:
+        cfg = fonti[cod]
+        print(f"== {cfg['comune']}", flush=True)
+        try:
+            candidati = trova_pdf(cfg)
+        except Exception as e:
+            print(f"  errore nella ricerca: {e}")
+            continue
+        print(f"  {len(candidati)} documenti trovati")
+        for c in candidati:
+            r = get(c["url"], timeout=300)
+            if r is None:
+                continue
+            b = r.content
+            if b[:4] != b"%PDF":
+                continue
+            impronta = hashlib.sha256(b).hexdigest()
+            prec = stato["file"].get(c["url"], {})
+            if prec.get("sha256") == impronta:
+                continue
+            testo, metodo = testo_pdf(b)
+            base = nome_file(Path(urlparse(c["url"]).path).stem)
+            cartella = DATI / "comuni" / cod
+            cartella.mkdir(parents=True, exist_ok=True)
+            (cartella / f"{base}.txt").write_text(testo, encoding="utf-8")
+            fasce = fasce_lette(testo)
+            with (cartella / f"{base}_fasce_lette.csv").open("w", encoding="utf-8", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=["zona", "riga", "valori", "minimo", "massimo"], delimiter=";")
+                w.writeheader()
+                w.writerows(fasce)
+            stato["file"][c["url"]] = {"codice_istat": cod, "comune": cfg["comune"], "titolo": c["testo"][:200],
+                                       "file_testo": f"comuni/{cod}/{base}.txt", "metodo": metodo,
+                                       "caratteri": len(testo), "righe_fasce": len(fasce), "sha256": impronta,
+                                       "scaricato": str(OGGI), "nuovo_dal": prec.get("nuovo_dal") or str(OGGI)}
+            print(f"  {c['testo'][:70]}: {len(testo)} caratteri ({metodo}), {len(fasce)} righe di fasce")
+        stato["ultimo_controllo"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        STATO.parent.mkdir(parents=True, exist_ok=True)
+        STATO.write_text(json.dumps(stato, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+    # elenco leggibile dei documenti per comune
+    with (DATI / "documenti.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, delimiter=";")
+        w.writerow(["codice_istat", "comune", "titolo", "url", "file_testo", "metodo", "righe_fasce", "scaricato"])
+        for url, i in sorted(stato["file"].items(), key=lambda x: (x[1]["comune"], x[0])):
+            w.writerow([i["codice_istat"], i["comune"], i["titolo"], url, i["file_testo"], i["metodo"],
+                        i["righe_fasce"], i["scaricato"]])
+    verificate = DATI / "fasce_verificate.csv"
+    if not verificate.exists():
+        verificate.write_text("codice_istat;comune;accordo_del;zona;subfascia;euro_mq_mese_min;euro_mq_mese_max;"
+                              "fonte_url;verificato_il\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
