@@ -131,7 +131,7 @@ def fasce_lette(testo: str) -> list[dict]:
         mese = [n for n in nums if 1 <= n <= 40]
         anno = [n for n in nums if 12 <= n <= 480]
         if len(nums) >= 2 and (len(mese) >= 2 or len(anno) >= 2):
-            etichetta = re.sub(r"[\d.,€/%]+", " ", r)
+            etichetta = RE_NUM.sub(" ", r).replace("€", " ")
             etichetta = " ".join(etichetta.split())[:120]
             righe.append({"zona": zona, "riga": etichetta, "valori": " ".join(f"{n:g}" for n in nums[:8]),
                           "minimo": min(nums), "massimo": max(nums)})
