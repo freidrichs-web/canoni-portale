@@ -102,7 +102,10 @@ def testo_pdf(b: bytes) -> tuple[str, str]:
         pdf.write_bytes(b)
         t = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, timeout=600).stdout \
             .decode("utf-8", "replace")
-        if len(re.sub(r"\s", "", t)) > 500:
+        pagine = re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(pdf)], capture_output=True,
+                                                             timeout=60).stdout.decode("utf-8", "replace"))
+        n_pag = int(pagine.group(1)) if pagine else 1
+        if len(re.sub(r"\s", "", t)) > 300 * n_pag:  # almeno 300 caratteri per pagina: PDF con testo vero
             return t, "testo"
         subprocess.run(["pdftoppm", "-r", "200", "-l", "40", "-png", str(pdf), str(Path(d) / "p")],
                        capture_output=True, timeout=1200)
