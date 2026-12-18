@@ -31,7 +31,7 @@ OGGI = date.today()
 PAROLE_LINK = ("accordo", "canone concordato", "canone-concordato", "concordat", "allegat", "fasce", "zone",
                "locazion", "tabell")
 # User-Agent breve: alcuni siti (per esempio la Regione Marche) servono una pagina diversa a quello completo di Chrome
-HEADERS = {"User-Agent": "Mozilla/5.0", "Accept-Language": "it-IT,it;q=0.9"}
+HEADERS = {"User-Agent": "Mozilla/5.0"}
 S = requests.Session()
 S.headers.update(HEADERS)
 PROXY_ELENCHI = (
