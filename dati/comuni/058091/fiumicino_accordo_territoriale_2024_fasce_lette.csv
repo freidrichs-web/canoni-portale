@@ -1,0 +1,12 @@
+zona;riga;valori;minimo;massimo
+coD ZONA;B1 Centro;3.2 5.08 5.09 8.46 8.47 70.7;3.2;70.7
+coD ZONA;D1 lsola Sacra -Darsena(via Del Faro);3.2 5.08 5.09 8.46 8.47 70.7;3.2;70.7
+coD ZONA;E1 Fregene (Via Castellamare);4 5.75 5.76 8.91 8.92 11;4.0;11.0
+coD ZONA;E2 Aranova (Via Michele Rosi);2.4 3.98 3.99 6.82 6.83 8.7;2.4;8.7
+coD ZONA;E3 Focene (Viale di Focene);2.4 4.25 4.25 7.59 7.6 9.8;2.4;9.8
+coD ZONA;E4 Passoscuro (Via Carbonia);2.4 3.88 3.89 6.54 6.55 8.3;2.4;8.3
+coD ZONA;E5 Maccarese (Viale di Casal San Giorgio) t;2.8 4.48 4.49 7.5 7.5 9.5;2.8;9.5
+coD ZONA;E6 Parco Leonardo(Via Stoccolma) 9,L9 9 20 t;4 5.85 5.86 7.4;4.0;7.4
+coD ZONA;R1 Extrau rbana -Leonardo Da Vinci-Vignole;2.4 4.78 4.19 7.38 7.39 9.5;2.4;9.5
+coD ZONA;R2 Torrimpietra Palidoro;2.8 4.18 4.79 6.66 6.67 8.3;2.8;8.3
+coD ZONA;R9 Santa Maria di Galeria -Testa di Lepre-(Agro Romano 7,AO;3.78 3.79 5.54 5.55 6.7;3.78;6.7

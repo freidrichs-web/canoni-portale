@@ -1,0 +1,37 @@
+zona;riga;valori;minimo;massimo
+FASCIA FASCIA FASCIA GARAGE GARAGE;fino a mq. | e || _ || || |;35.99 8 9 10 38 50;8.0;50.0
+FASCIA FASCIA FASCIA GARAGE GARAGE;da mq 36 a |e ]| _ |]| _ || |;49.99 6.8 7.8 8.8 38 50;6.8;50.0
+FASCIA FASCIA FASCIA GARAGE GARAGE;da mq 50 a |e ]| _ |]| _ || |;59.99 6.8 7.8 8.8 38 50;6.8;59.99
+FASCIA FASCIA FASCIA GARAGE GARAGE;da mq 60 a |e ]|e ] || |;69.99 5.7 6.7 7.7 38 50;5.7;69.99
+FASCIA FASCIA FASCIA GARAGE GARAGE;da mq 70a | _ || [| |;79.99 5.7 6.7 7.7 38 50;5.7;79.99
+FASCIA FASCIA FASCIA GARAGE GARAGE;da mq 80 a | || |;89.99 5.7 6.7 7.7 38 50;5.7;89.99
+FASCIA FASCIA FASCIA GARAGE GARAGE;da mq 90 a | __ || _ ]| || |;99.99 5.7 6.7 7.7 38 50;5.7;99.99
+FASCIA FASCIA FASCIA GARAGE GARAGE;da mq 100 a | | | |;108.99 5.7 6.7 7.7 38 50;5.7;108.99
+FASCIA FASCIA FASCIA GARAGE GARAGE;superiore a mq 109 | || |;5.1 6.1 7.1 38 50;5.1;50.0
+FASCIA FASCIA FASCIA GARAGE GARAGE;fino a mq. || || || E |;35.99 7.8 8.8 9.8 32 40;7.8;40.0
+FASCIA FASCIA FASCIA GARAGE GARAGE;da mq 36 a |e ]| |]|e 840] |;49.99 6.4 7.4 32 40;6.4;49.99
+FASCIA FASCIA FASCIA GARAGE GARAGE;da mq 50 a | || || || E | E;59.99 6.4 7.4 8.4 32 40;6.4;59.99
+FASCIA FASCIA FASCIA GARAGE GARAGE;da mq 60 a | || || || E |;69.99 5.1 6.1 7.1 32 40;5.1;69.99
+FASCIA FASCIA FASCIA GARAGE GARAGE;da mq 70 a | || || || |;79.99 5.1 6.1 7.1 32 40;5.1;79.99
+FASCIA FASCIA FASCIA GARAGE GARAGE;\ RE NI da mq 80 a | || || || E | E;89.99 5.1 6.1 7.1 32 40;5.1;89.99
+FASCIA FASCIA FASCIA GARAGE GARAGE;\ SET da mq 90 a | || || || E |;99.99 4.9 5.9 6.9 32 40;4.9;99.99
+FASCIA FASCIA FASCIA GARAGE GARAGE;Boe o da mq 100 a | || || || E |;108.99 4.9 5.9 6.9 32 40;4.9;108.99
+FASCIA FASCIA FASCIA GARAGE GARAGE;RE superiore a mq 109 | || 57300] [IC [| |;4.3 6.3 32 40;4.3;40.0
+du 9 ZONA PERIFERICA - Fascia entro 10 Km dal Centro Storico (zone periferiche);52 © fino a mq.35,99 |e ]| ]| 870]| ];6.7 7.7 30 35;6.7;35.0
+du 9 ZONA PERIFERICA - Fascia entro 10 Km dal Centro Storico (zone periferiche);3 Ra ED È da mq 36 a | || || || |;49.99 5.9 6.9 7.9 30 35;5.9;49.99
+du 9 ZONA PERIFERICA - Fascia entro 10 Km dal Centro Storico (zone periferiche);d'ESL da mq 50 a | || || || E |;59.99 5.9 6.9 7.9 30 35;5.9;59.99
+du 9 ZONA PERIFERICA - Fascia entro 10 Km dal Centro Storico (zone periferiche);LIT da mq 60 a | || || || |;69.99 5 6 7 30 35;5.0;69.99
+du 9 ZONA PERIFERICA - Fascia entro 10 Km dal Centro Storico (zone periferiche);M>E da mq 70a |e 500|]|e || e _ ]| ] n;79.9 6 7 30 35;6.0;79.9
+du 9 ZONA PERIFERICA - Fascia entro 10 Km dal Centro Storico (zone periferiche);da mq 80 a | || || || E |;89.99 4.9 5.9 6.9 30 35;4.9;89.99
+du 9 ZONA PERIFERICA - Fascia entro 10 Km dal Centro Storico (zone periferiche);da mq 90 a | || || [| |;99.99 4.7 5.7 6.7 30 35;4.7;99.99
+du 9 ZONA PERIFERICA - Fascia entro 10 Km dal Centro Storico (zone periferiche);da mq 100 a ] ]| || ]| |;108.99 4.4 5.4 6.4 30 35;4.4;108.99
+du 9 ZONA PERIFERICA - Fascia entro 10 Km dal Centro Storico (zone periferiche);superiore a mq 109 | || || E || E | (6);4.1 5.1 6.1 30 35;4.1;35.0
+SUPERFICIE FASCIA FASCIA FASCIA GARAGE GARAGE CUS;fino a mq. | || e /|| /| ];35.99 5.9 6.9 7.9 25 30;5.9;35.99
+SUPERFICIE FASCIA FASCIA FASCIA GARAGE GARAGE CUS;da mq 36 a | || || || E | E;49.99 4.9 5.9 6.9 25 30;4.9;49.99
+SUPERFICIE FASCIA FASCIA FASCIA GARAGE GARAGE CUS;da mq 50 a | E || || || E | sé;59.99 4.9 5.9 6.98 25 30;4.9;59.99
+SUPERFICIE FASCIA FASCIA FASCIA GARAGE GARAGE CUS;da mq 60 a |e ]| ]| ]| ] ] 6 Eh _;69.99 3.8 4.8 5.8 25 30;3.8;69.99
+SUPERFICIE FASCIA FASCIA FASCIA GARAGE GARAGE CUS;damq70a | || ]| ]| | di spa;79.99 3.8 4.8 5.8 25 30;3.8;79.99
+SUPERFICIE FASCIA FASCIA FASCIA GARAGE GARAGE CUS;da mq 80 a || || || E | E SE N o;89.99 3.5 4.5 5.5 25 30;3.5;89.99
+SUPERFICIE FASCIA FASCIA FASCIA GARAGE GARAGE CUS;da mq 90 a |e__ ]je _ /je S5,g0jje_ | ]stw3z3e=;99.99 3.3 4.3 25 30;3.3;99.99
+SUPERFICIE FASCIA FASCIA FASCIA GARAGE GARAGE CUS;da mq 100 a | | | || || | Sì tr certad;108.99 3 4 5 25 30;3.0;108.99
+SUPERFICIE FASCIA FASCIA FASCIA GARAGE GARAGE CUS;superiore a mq 109 | || || || | INC Sto;2.7 3.7 4.7 25 30;2.7;30.0

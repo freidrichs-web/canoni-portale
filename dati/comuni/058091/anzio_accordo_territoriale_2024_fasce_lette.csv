@@ -1,0 +1,5 @@
+zona;riga;valori;minimo;massimo
+coD ZONA;B1 centro storico (via A. Gramsci);4.8 5.85 5.86 7.75 7.76 9;4.8;9.0
+coD ZONA;D2 Periferia/Anzio-Colinia-via Villa Claudia;4.3 5.1 5.11 6.55 6.56 1.5;1.5;6.56
+coD ZONA;E2 S u b u rba n a/Es pa n sione-via A. Cipriani 4,L8;3.5 4.19 5.4 5.47 6.2;3.5;6.2
+coD ZONA;R2 Extraurbana/zona rurale 4,OL L;3.5 4 4.9 4.92 5.5;3.5;5.5

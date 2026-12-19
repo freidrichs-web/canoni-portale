@@ -1,0 +1,5 @@
+zona;riga;valori;minimo;massimo
+COD ZONA;B1 Centrale/centro storico/lungolago L;3.6 4.8 4.8 6.97 5.98 8.4;3.6;8.4
+COD ZONA;D1 periferica / zona periferica;3 4.25 4.26 6.51 6.52 8;3.0;8.0
+COD ZONA;E3 Suburbana/Vigna di Valle/Zona rurale ovest s 6,s2;3 4.2 4.26 5.51 8;3.0;8.0
+COD ZONA;R2 Extraurba na/Zona ru rale est 4,r3 4,L4 6,L6;3 6.71 7.5;3.0;7.5

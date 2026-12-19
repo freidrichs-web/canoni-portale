@@ -1,0 +1,28 @@
+zona;riga;valori;minimo;massimo
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;FINO A MQ |;35.99 7.8 8.8 9.8 38 50;7.8;50.0
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;DA 36 A MQ |;49.99 6.9 7.9 8.9 38 50;6.9;50.0
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;DA 50 A MQ 74 |;59.99 6.4 8.4 38 50;6.4;59.99
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;DA 60 A MQ | ’;69.99 5.8 6.8 7.8 38 50;5.8;69.99
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;DA 70A MQ È 200 È 200;79.99 5.3 6.3 7.3;5.3;79.99
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;DA 80 A MQ 38.00;89.99 5.1 6.1 7.1 50;5.1;89.99
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;DA90 A MQ |;99.99 4.9 5.9 6.9 38 50;4.9;99.99
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;DA 100 A MQ |;109.99 4.8 5.8 6.8 38 50;4.8;109.99
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;OLTRE 110MQ;4.5 5.5 6.5;4.5;6.5
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;FINO A MQ |;35.99 6.5 7.5 8.5 32 40;6.5;40.0
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;DA 36 A MQ |;49.99 5.9 6.9 7.9 32 40;5.9;49.99
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;DA50 A MQ |;59.99 5.9 6.9 7.9 32 40;5.9;59.99
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;DA 60 A MQ “| | .;69.99 4.8 5.8 6.8 32 40;4.8;69.99
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;DA 70 A MQ ‘| |;79.99 4.5 5.5 6.5 32 40;4.5;79.99
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;DA 80 A MQ ];89.99 4.1 5.1 6.1 32 40;4.1;89.99
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;DA 90 A MQ 4 5 6 Ile |;99.99 32 40;32.0;99.99
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;DA 100 A MQ il /;109.99 3.7 4.7 5.7 32 40;3.7;109.99
+ZONA CENTRALE CENTO Val. minimo | Val. Medio | Val. Massimo | GEARAGE aiar;OLTRE 110MQ il ];3.5 4.5 5.5 32 40;3.5;40.0
+ZONA FORESE Val. minimo | Val. Medio | Val. Massimo SRAGE DE;FINO MQ ife |;35.99 5.5 6.5 7.5 30 35;5.5;35.99
+ZONA FORESE Val. minimo | Val. Medio | Val. Massimo SRAGE DE;DA 36 A MQ i |;49.99 4.8 5.8 6.8 30 35;4.8;49.99
+ZONA FORESE Val. minimo | Val. Medio | Val. Massimo SRAGE DE;DA 50 A MQ [ |;59.99 3.8 4.8 5.8 30 35;3.8;59.99
+ZONA FORESE Val. minimo | Val. Medio | Val. Massimo SRAGE DE;DA 60 A MQ 3 4 5 | ];69.99 30 35;30.0;69.99
+ZONA FORESE Val. minimo | Val. Medio | Val. Massimo SRAGE DE;"DA 70 A MQ ;| E |";79.99 2.8 3.8 4.8 30 35;2.8;79.99
+ZONA FORESE Val. minimo | Val. Medio | Val. Massimo SRAGE DE;DA 80 A MQ LE {;89.99 2.8 3.8 4.8 30 35;2.8;89.99
+ZONA FORESE Val. minimo | Val. Medio | Val. Massimo SRAGE DE;DA 90 A MQ :l |;99.99 2.7 3.7 4.7 30 35;2.7;99.99
+ZONA FORESE Val. minimo | Val. Medio | Val. Massimo SRAGE DE;DA 100 A MQ Ie | E;109.99 2.6 3.6 4.6 30 35;2.6;109.99
+ZONA FORESE Val. minimo | Val. Medio | Val. Massimo SRAGE DE;OLTRE 110MQ |[E__ {;2.5 3.5 4.5 30 35;2.5;35.0

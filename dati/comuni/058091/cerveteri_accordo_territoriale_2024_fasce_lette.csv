@@ -1,0 +1,6 @@
+zona;riga;valori;minimo;massimo
+coD ZONA;B1 Centrale/Centro Storico;5 5.6 5.61 6.69 6.7 7.4;5.0;7.4
+coD ZONA;D1 Periferica-Com pleta mento 7,O4 7,O5;5 5.73 5.74 7.9;5.0;7.9
+coD ZONA;E2 Cerenova-Campo di Mare;5 5.55 5.66 6.83 6.84 7.6;5.0;7.6
+coD ZONA;E3 Valcanneto;5 5.18 5.19 5.5 5.51 5.7;5.0;5.7
+coD ZONA;E4-5 Rurale 7,OO;5 5.5 5.51 6.41 6.42;5.0;6.42

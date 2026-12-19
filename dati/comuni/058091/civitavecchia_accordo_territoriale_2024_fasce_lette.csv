@@ -1,0 +1,4 @@
+zona;riga;valori;minimo;massimo
+coD ZONA;B1 CENTRO;3.5 4.83 4.84 7.22 7.23 8.8;3.5;8.8
+coD ZONA;D1 PERIFERTICA t;3.2 4.45 4.46 6.7 6.72 4.2;3.2;6.72
+coD ZONA;E1 SUBURBANA;3 4.2 4.27 6.37 6.38 7.8;3.0;7.8
