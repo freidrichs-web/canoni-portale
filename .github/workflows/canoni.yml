@@ -1,7 +1,9 @@
 name: Aggiorna canoni concordati
 
-# Ogni lunedì controlla le pagine e i PDF degli accordi territoriali; scarica e rilegge solo i documenti
-# nuovi o cambiati. A mano: Actions > Aggiorna canoni concordati > Run workflow (codici Istat, vuoto = tutti).
+# Ogni lunedì controlla le pagine e i PDF degli accordi già noti; scarica e rilegge solo i documenti nuovi o cambiati.
+# Il primo lunedì del mese cerca anche accordi nuovi nelle sitemap dei siti dei comuni e delle associazioni
+# (--cerca): le pagine trovate finiscono in dati/scoperte.csv e dati/novita_del_giro.md, e si apre una issue.
+# A mano: Actions > Aggiorna canoni concordati > Run workflow (codici Istat, vuoto = tutti; spunta "cerca").
 on:
   schedule:
     - cron: "13 6 * * 1"
@@ -11,9 +13,14 @@ on:
         description: "Codici Istat separati da spazio (vuoto = tutti)"
         required: false
         default: ""
+      cerca:
+        description: "Cerca anche accordi nuovi nelle sitemap"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: canoni
@@ -35,7 +42,21 @@ jobs:
           sudo apt-get install -y -q poppler-utils tesseract-ocr tesseract-ocr-ita
           pip install -r requirements.txt
       - name: Scarica ed elabora
-        run: python aggiorna_canoni.py ${{ inputs.comuni }}
+        run: |
+          rm -f dati/novita_del_giro.md
+          CERCA=""
+          if [ "${{ inputs.cerca }}" = "true" ] || { [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%d)" -le 7 ]; }; then
+            CERCA="--cerca"
+          fi
+          python aggiorna_canoni.py $CERCA ${{ inputs.comuni }}
+      - name: Avvisa se ci sono novità
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s dati/novita_del_giro.md ]; then
+            gh issue create --repo "${{ github.repository }}" --title "Canoni concordati: novità del $(date -u +%d/%m/%Y)" --body-file dati/novita_del_giro.md
+          fi
       - name: Salva i dati
         if: always()
         run: |

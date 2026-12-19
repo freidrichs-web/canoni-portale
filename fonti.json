@@ -5,7 +5,10 @@
   "pagine": [
    "https://www.comune.torino.it/schede-informative/agenzia-sociale-comunale-per-locazione"
   ],
-  "file": []
+  "file": [],
+  "siti": [
+   "www.comune.torino.it"
+  ]
  },
  "015146": {
   "comune": "Milano",
@@ -13,7 +16,10 @@
    "https://www.comune.milano.it/aree-tematiche/casa/affitto-accessibile/canone-concordato",
    "https://www.comune.milano.it/en/aree-tematiche/casa/affitto-accessibile/canone-concordato"
   ],
-  "file": []
+  "file": [],
+  "siti": [
+   "www.comune.milano.it"
+  ]
  },
  "037006": {
   "comune": "Bologna",
@@ -28,7 +34,10 @@
   "comune": "Trento",
   "pagine": [],
   "file": [],
-  "_da_trovare": "i PDF del comune hanno cambiato indirizzo (404 il 18/12/2026)"
+  "_da_trovare": "i PDF del comune hanno cambiato indirizzo (404 il 18/12/2026)",
+  "siti": [
+   "www.comune.trento.it"
+  ]
  },
  "080063": {
   "comune": "Reggio Calabria",
@@ -74,25 +83,53 @@
   "file": [
    "https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf"
   ],
-  "_nota": "accordo del 26/03/2026, valido fino a marzo 2029 (delibera di Giunta n. 102 del 22/04/2026)"
+  "_nota": "accordo del 26/03/2026, valido fino a marzo 2029 (delibera di Giunta n. 102 del 22/04/2026)",
+  "siti": [
+   "www.comune.cagliari.it"
+  ]
  },
  "058091": {
   "comune": "Roma",
   "pagine": [],
   "file": [
    "http://lazio.uniat.it/wp-content/uploads/2019/03/a-AccordoTerritoriale_Roma28feb2019.pdf"
+  ],
+  "siti": [
+   "www.comune.roma.it"
   ]
  },
  "063049": {
   "comune": "Napoli",
   "pagine": [],
   "file": [],
-  "_da_trovare": "accordi del 29/04/2025 e 05/05/2025: manca l'indirizzo ufficiale del PDF"
+  "_da_trovare": "accordi del 29/04/2025 e 05/05/2025: manca l'indirizzo ufficiale del PDF",
+  "siti": [
+   "www.comune.napoli.it"
+  ]
  },
  "048017": {
   "comune": "Firenze",
   "pagine": [],
   "file": [],
-  "_da_trovare": "manca l'indirizzo ufficiale dell'accordo in vigore"
+  "_da_trovare": "manca l'indirizzo ufficiale dell'accordo in vigore",
+  "siti": [
+   "www.comune.fi.it"
+  ]
+ },
+ "_siti_associazioni": [
+  "www.confedilizia.it",
+  "www.sunia.it",
+  "unioncasacagliari.it",
+  "www.apcisardegna.it"
+ ],
+ "_nota_siti": "'siti' di un comune: domini in cui cercare ogni mese, nelle sitemap, pagine nuove sul canone concordato. '_siti_associazioni': siti nazionali o regionali delle associazioni, dove si tengono solo le pagine che nominano il comune.",
+ "092051": {
+  "comune": "Quartu Sant'Elena",
+  "pagine": [],
+  "file": [],
+  "siti": [
+   "www.comune.quartusantelena.ca.it"
+  ],
+  "_nota": "accordo firmato il 16/12/2026"
  }
 }

@@ -30,3 +30,5 @@ Per aggiungere un comune: una nuova voce in `fonti.json` con il codice Istat, la
 ## Aggiornamento
 
 Il workflow gira ogni lunedì, o a mano da Actions → *Aggiorna canoni concordati* → *Run workflow*.
+
+**Ricerca di accordi nuovi, una volta al mese.** Il primo lunedì del mese lo script legge anche le sitemap dei siti dei comuni (campo `siti` in `fonti.json`) e delle associazioni (`_siti_associazioni`) e cerca pagine con parole come *canone concordato* o *accordo territoriale* nell'indirizzo. Le pagine nuove o cambiate dall'ultima volta vengono lette subito, finiscono in `dati/scoperte.csv` e il workflow apre una issue con l'elenco, così arriva una notifica. Le fasce trovate in un accordo nuovo vanno comunque controllate a mano prima di passare in `fasce_verificate.csv`.

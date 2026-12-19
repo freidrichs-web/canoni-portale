@@ -10,6 +10,7 @@ Uso: python aggiorna_canoni.py [codice_istat ...]   (vuoto = tutti)"""
 from __future__ import annotations
 
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -174,12 +175,113 @@ def registra(stato: dict, cod: str, cfg: dict, url: str, titolo: str, b: bytes) 
     print(f"  {titolo[:70]}: {len(testo)} caratteri ({metodo}), {len(fasce)} righe di fasce")
 
 
+# ------------------------------------------------------------------ ricerca di accordi nuovi (una volta al mese)
+PAROLE_URL = ("canone-concordato", "canoni-concordati", "canone_concordato", "accordo-territoriale",
+              "accordi-territoriali", "accordo_territoriale", "accordo-locale", "locazioni-abitative",
+              "locazioni-agevolate", "contratti-agevolati", "affitto-concordato")
+
+
+def slug(t: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", t.lower().replace("'", "")).strip("-")
+
+
+def indirizzi_sitemap(dominio: str, limite_file: int = 300) -> list[tuple[str, str]]:
+    """Tutti gli indirizzi delle sitemap di un sito (robots.txt, sitemap.xml, sitemap_index.xml, wp-sitemap.xml),
+    con la data di ultima modifica quando c'è. Le sitemap sono pubbliche e fatte apposta per essere lette."""
+    base = f"https://{dominio}"
+    da_leggere = []
+    r = get(f"{base}/robots.txt", timeout=60)
+    if r is not None:
+        da_leggere += re.findall(r"(?im)^\s*sitemap:\s*(\S+)", r.text)
+    da_leggere += [f"{base}/sitemap.xml", f"{base}/sitemap_index.xml", f"{base}/wp-sitemap.xml"]
+    visti, trovati = set(), {}
+    inizio = time.time()
+    while da_leggere and len(visti) < limite_file and time.time() - inizio < 600:
+        u = da_leggere.pop(0)
+        if u in visti:
+            continue
+        visti.add(u)
+        r = get(u, timeout=120)
+        if r is None:
+            continue
+        b = r.content
+        if b[:2] == b"\x1f\x8b":
+            try:
+                b = gzip.decompress(b)
+            except OSError:
+                continue
+        t = b.decode("utf-8", "replace")
+        if "<urlset" not in t and "<sitemapindex" not in t:
+            continue
+        for blocco in re.findall(r"<(?:url|sitemap)>(.*?)</(?:url|sitemap)>", t, re.S):
+            loc = re.search(r"<loc>\s*(.*?)\s*</loc>", blocco)
+            if not loc:
+                continue
+            indirizzo = loc.group(1).replace("&amp;", "&")
+            if "<sitemapindex" in t:
+                da_leggere.append(indirizzo)
+            else:
+                lm = re.search(r"<lastmod>\s*(.*?)\s*</lastmod>", blocco)
+                trovati[indirizzo] = lm.group(1)[:10] if lm else ""
+    return list(trovati.items())
+
+
+_sitemap_lette: dict[str, list[tuple[str, str]]] = {}
+
+
+def cerca_nuovi(fonti: dict, stato: dict) -> list[dict]:
+    """Cerca nelle sitemap dei siti dei comuni e delle associazioni le pagine sul canone concordato non ancora
+    viste; ne legge i PDF degli accordi e restituisce l'elenco delle novità da controllare."""
+    viste = stato.setdefault("pagine_viste", {})
+    novita = []
+    generali = fonti.get("_siti_associazioni", [])
+    for cod, cfg in fonti.items():
+        if cod.startswith("_"):
+            continue
+        siti = list(cfg.get("siti", []))
+        for p in cfg.get("pagine", []):
+            siti.append(urlparse(p).netloc)
+        for dominio in dict.fromkeys(siti + generali):
+            if dominio not in _sitemap_lette:  # ogni sito si legge una volta sola per giro
+                print(f"  sitemap di {dominio}", flush=True)
+                try:
+                    _sitemap_lette[dominio] = indirizzi_sitemap(dominio)
+                except Exception as e:
+                    print(f"    errore: {e}")
+                    _sitemap_lette[dominio] = []
+                print(f"    {len(_sitemap_lette[dominio])} indirizzi", flush=True)
+            indirizzi = _sitemap_lette[dominio]
+            nome = slug(cfg["comune"].split(" (")[0])
+            for u, lastmod in indirizzi:
+                ul = unquote(u).lower()
+                if not any(k in ul for k in PAROLE_URL):
+                    continue
+                if dominio in generali and nome not in slug(ul):
+                    continue  # nei siti nazionali delle associazioni solo le pagine che nominano il comune
+                chiave = f"{cod}|{u}"
+                if viste.get(chiave) == (lastmod or "visto"):
+                    continue
+                viste[chiave] = lastmod or "visto"
+                novita.append({"codice_istat": cod, "comune": cfg["comune"], "pagina": u, "modificata": lastmod})
+    return novita
+
+
 def main() -> int:
     fonti = {k: v for k, v in json.loads((BASE / "fonti.json").read_text(encoding="utf-8")).items()
              if not k.startswith("_")}
-    scelti = sys.argv[1:] or list(fonti)
+    cerca = "--cerca" in sys.argv
+    scelti = [a for a in sys.argv[1:] if not a.startswith("--")] or list(fonti)
     stato = json.loads(STATO.read_text(encoding="utf-8")) if STATO.exists() else {}
     stato.setdefault("file", {})
+    novita = []
+    if cerca:
+        print("== Ricerca di accordi nuovi nelle sitemap", flush=True)
+        tutte = json.loads((BASE / "fonti.json").read_text(encoding="utf-8"))
+        novita = cerca_nuovi({k: v for k, v in tutte.items() if k in scelti or k.startswith("_")}, stato)
+        print(f"  {len(novita)} pagine nuove o cambiate")
+        for n in novita:  # le pagine trovate si leggono come le altre, solo per questo giro
+            fonti[n["codice_istat"]] = {**fonti[n["codice_istat"]],
+                                        "pagine": fonti[n["codice_istat"]].get("pagine", []) + [n["pagina"]]}
     for cod in scelti:
         cfg = fonti[cod]
         print(f"== {cfg['comune']}", flush=True)
@@ -227,6 +329,19 @@ def main() -> int:
         for url, i in sorted(stato["file"].items(), key=lambda x: (x[1]["comune"], x[0])):
             w.writerow([i["codice_istat"], i["comune"], i["titolo"], url, i["file_testo"], i["metodo"],
                         i["righe_fasce"], i["scaricato"]])
+    if novita:
+        nuovo = not (DATI / "scoperte.csv").exists()
+        with (DATI / "scoperte.csv").open("a", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, delimiter=";")
+            if nuovo:
+                w.writerow(["trovata_il", "codice_istat", "comune", "pagina", "modificata"])
+            for n in novita:
+                w.writerow([str(OGGI), n["codice_istat"], n["comune"], n["pagina"], n["modificata"]])
+        (DATI / "novita_del_giro.md").write_text(
+            "Pagine nuove o cambiate sul canone concordato da controllare:\n\n" +
+            "\n".join(f"- {n['comune']}: {n['pagina']}" + (f" (modificata il {n['modificata']})" if n["modificata"] else "")
+                      for n in novita) + "\n", encoding="utf-8")
+        STATO.write_text(json.dumps(stato, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
     verificate = DATI / "fasce_verificate.csv"
     if not verificate.exists():
         verificate.write_text("codice_istat;comune;accordo_del;tipo_contratto;zona;subfascia;minimo;massimo;unita;"
