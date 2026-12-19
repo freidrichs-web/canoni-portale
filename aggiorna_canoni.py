@@ -10,6 +10,7 @@ Uso: python aggiorna_canoni.py [codice_istat ...]   (vuoto = tutti)"""
 from __future__ import annotations
 
 import csv
+import unicodedata
 import gzip
 import hashlib
 import io
@@ -179,6 +180,66 @@ def registra(stato: dict, cod: str, cfg: dict, url: str, titolo: str, b: bytes) 
                           "nuovo_dal": prec.get("nuovo_dal") or str(OGGI)}
     print(f"  {titolo[:70]}: {len(testo)} caratteri ({metodo}), {len(fasce)} righe di fasce")
 
+
+# ------------------------------------------------------------------ a quale comune appartiene un documento
+_COMUNI: list[dict] = []
+
+
+def norm(t: str) -> str:
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    return " " + " ".join(re.sub(r"[^a-z0-9]+", " ", t).split()) + " "
+
+
+def comuni() -> list[dict]:
+    if not _COMUNI:
+        with (BASE / "comuni_istat.csv").open(encoding="utf-8") as f:
+            _COMUNI.extend(csv.DictReader(f, delimiter=";"))
+    return _COMUNI
+
+
+def comune_del_documento(cod: str, cfg: dict, titolo: str, url: str) -> tuple[str, dict]:
+    """Le pagine delle associazioni elencano spesso gli accordi di tutti i comuni della provincia (es. «– Pozzuoli»).
+    Se il titolo del link (o, in mancanza, il nome del file) nomina un altro comune della stessa provincia, il
+    documento va sotto quel comune. Vince il nome che compare per primo nel titolo («Meta di Sorrento» è Meta)."""
+    mio = next((c for c in comuni() if c["codice_istat"] == cod), None)
+    if mio is None:
+        return cod, cfg
+    t_titolo = norm(titolo)
+    t_file = norm(Path(urlparse(url.split("#")[0]).path).stem.replace("_", " ").replace("-", " "))
+    t_file_unito = t_file.replace(" ", "")
+    stessi = [c for c in comuni() if c["sigla_provincia"] == mio["sigla_provincia"]]
+    primi = {}
+    for c in stessi:
+        w = norm(c["comune"]).split()
+        primi[w[0]] = primi.get(w[0], 0) + 1
+
+    def forme(c):
+        nome = norm(c["comune"])
+        out = [nome]
+        corto = re.split(r" (?:di|del|della|dei|sul|sulla|al|allo|a|in|d) ", nome.strip())[0]
+        if len(corto) >= 5:
+            out.append(norm(corto))
+        parole = nome.split()
+        if len(parole) > 1 and len(parole[0]) >= 7 and primi[parole[0]] == 1:
+            out.append(norm(parole[0]))  # «Casamicciola» per «Casamicciola Terme»
+        if len(parole) > 2 and parole[0] == "san":
+            out.append(norm(" ".join(parole[:2])))  # «San Sebastiano sul Vesuvio» = San Sebastiano al Vesuvio
+        return out
+
+    trovati = []
+    for c in stessi:
+        for f in forme(c):
+            if f in t_titolo:
+                trovati.append((t_titolo.index(f), -len(f), c))
+            elif f in t_file or f.replace(" ", "") in t_file_unito:
+                trovati.append((1000 + (t_file.find(f) if f in t_file else 0), -len(f), c))
+    if not trovati:
+        return cod, cfg
+    trovati.sort(key=lambda x: (x[0], x[1]))
+    c = trovati[0][2]
+    if c["codice_istat"] == cod:
+        return cod, cfg
+    return c["codice_istat"], {"comune": c["comune"]}
 
 # ------------------------------------------------------------------ ricerca di accordi nuovi (una volta al mese)
 PAROLE_URL = ("canone-concordato", "canoni-concordati", "canone_concordato", "accordo-territoriale",
@@ -357,7 +418,10 @@ def main() -> int:
                                            "file_testo": "", "metodo": "zip", "caratteri": 0, "righe_fasce": 0,
                                            "sha256": impronta, "scaricato": str(OGGI), "nuovo_dal": str(OGGI)}
             for url_doc, titolo, pdf in documenti:
-                registra(stato, cod, cfg, url_doc, titolo, pdf)
+                cod_doc, cfg_doc = comune_del_documento(cod, cfg, titolo, url_doc)
+                if cod_doc != cod:
+                    print(f"  -> documento di {cfg_doc['comune']} ({cod_doc}), non di {cfg['comune']}")
+                registra(stato, cod_doc, cfg_doc, url_doc, titolo, pdf)
         stato["ultimo_controllo"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         STATO.parent.mkdir(parents=True, exist_ok=True)
         STATO.write_text(json.dumps(stato, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
