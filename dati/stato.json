@@ -36,6 +36,18 @@
    "sha256": "1b5aa7cd1f8ce34aef7bf8ec5651742130dfc85080b8bde1ebb7d191f7ff2d22",
    "titolo": "accordo-territoriale-locazione-abitativa.pdf"
   },
+  "https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf": {
+   "caratteri": 14666,
+   "codice_istat": "092009",
+   "comune": "Cagliari",
+   "file_testo": "comuni/092009/accordo_territoriale_sito_apci.txt",
+   "metodo": "testo",
+   "nuovo_dal": "2026-12-19",
+   "righe_fasce": 28,
+   "scaricato": "2026-12-19",
+   "sha256": "5722ca0fd6606ac97446f6591e55b3109004fb5fdd04a40ea0fc61b16a4d6a36",
+   "titolo": "ACCORDO-TERRITORIALE-SITO-APCI.pdf"
+  },
   "https://www.cittametropolitana.bo.it/sanitasociale/Engine/RAServeFile.php/f/News/ACCORDO_2024_ULTIMA_VERSIONE.pdf": {
    "caratteri": 42995,
    "codice_istat": "037006",
@@ -180,6 +192,138 @@
    "sha256": "215312b81e6510ddd371219452090c4865564a1ac0df6b6cca5805322dd17238",
    "titolo": "7 - Zonizzazione Comuni non ad Alta Tensione Abitativa - Sostituito, con integrazioni, da allegato A+B Integrazione all'Accordo (6667 KB)"
   },
+  "https://www.comune.cagliari.it/portale/protected/259286/0/def/ref/DOC259279/": {
+   "caratteri": 43358,
+   "codice_istat": "092009",
+   "comune": "Cagliari",
+   "file_testo": "comuni/092009/testo_accordo_territoriale_755e3a.txt",
+   "metodo": "ocr",
+   "nuovo_dal": "2026-12-19",
+   "righe_fasce": 0,
+   "scaricato": "2026-12-19",
+   "sha256": "02c4570bcf8bf31b0440aaa721c464802eae09ec0202242cf694e0259bf7a0f9",
+   "titolo": "Testo accordo territoriale"
+  },
+  "https://www.comune.cagliari.it/portale/protected/259287/0/def/ref/DOC259279/": {
+   "caratteri": 0,
+   "codice_istat": "092009",
+   "comune": "Cagliari",
+   "file_testo": "",
+   "metodo": "zip",
+   "nuovo_dal": "2026-12-19",
+   "righe_fasce": 0,
+   "scaricato": "2026-12-19",
+   "sha256": "fb1c79588361a86a9196e57cd9badcf83f47713e2c7cdddb6000bcd94cdfd5fc",
+   "titolo": "Allegati: zonizzazione territoriale, tabella fasce, requisiti abitazione, attestazioni, elenco arredamenti"
+  },
+  "https://www.comune.cagliari.it/portale/protected/259287/0/def/ref/DOC259279/#ALL_1_ZONIZZAZIONE TERRITORIO COMUNALE.pdf": {
+   "caratteri": 1183,
+   "codice_istat": "092009",
+   "comune": "Cagliari",
+   "file_testo": "comuni/092009/allegati_zonizzazione_territoriale_tabella_fasce_requisiti_a_cd3a81.txt",
+   "metodo": "ocr",
+   "nuovo_dal": "2026-12-19",
+   "righe_fasce": 0,
+   "scaricato": "2026-12-19",
+   "sha256": "834bd02e2ae65b5bdd355edc05d12258c7592693d36ca572f65a44a5cd2582ba",
+   "titolo": "Allegati: zonizzazione territoriale, tabella fasce, requisiti abitazione, attest - ALL_1_ZONIZZAZIONE TERRITORIO COMUNALE"
+  },
+  "https://www.comune.cagliari.it/portale/protected/259287/0/def/ref/DOC259279/#ALL_2_TABELLA FASCE DI OSCILLAZONE CANONI.pdf": {
+   "caratteri": 1592,
+   "codice_istat": "092009",
+   "comune": "Cagliari",
+   "file_testo": "comuni/092009/allegati_zonizzazione_territoriale_tabella_fasce_requisiti_a_fa029a.txt",
+   "metodo": "ocr",
+   "nuovo_dal": "2026-12-19",
+   "righe_fasce": 28,
+   "scaricato": "2026-12-19",
+   "sha256": "bb40fc0d1b6b0176fe31381ee7c524da625bf0d5d8ce8f47e9e01810d652136f",
+   "titolo": "Allegati: zonizzazione territoriale, tabella fasce, requisiti abitazione, attest - ALL_2_TABELLA FASCE DI OSCILLAZONE CANONI"
+  },
+  "https://www.comune.cagliari.it/portale/protected/259287/0/def/ref/DOC259279/#ALL_3_ELENCO DEI REQUISITI DELL'ABITAZIONE.pdf": {
+   "caratteri": 4017,
+   "codice_istat": "092009",
+   "comune": "Cagliari",
+   "file_testo": "comuni/092009/allegati_zonizzazione_territoriale_tabella_fasce_requisiti_a_92a450.txt",
+   "metodo": "ocr",
+   "nuovo_dal": "2026-12-19",
+   "righe_fasce": 0,
+   "scaricato": "2026-12-19",
+   "sha256": "38e01da4252c880e9a0b4e07cf23898a82f790fa4d22d8069da0c77e2235b01c",
+   "titolo": "Allegati: zonizzazione territoriale, tabella fasce, requisiti abitazione, attest - ALL_3_ELENCO DEI REQUISITI DELL'ABITAZIONE"
+  },
+  "https://www.comune.cagliari.it/portale/protected/259287/0/def/ref/DOC259279/#ALL_4_ATTESTAZIONE RISPONDENZA CANONE CONCORDATO.pdf": {
+   "caratteri": 3493,
+   "codice_istat": "092009",
+   "comune": "Cagliari",
+   "file_testo": "comuni/092009/allegati_zonizzazione_territoriale_tabella_fasce_requisiti_a_b2abf6.txt",
+   "metodo": "ocr",
+   "nuovo_dal": "2026-12-19",
+   "righe_fasce": 0,
+   "scaricato": "2026-12-19",
+   "sha256": "2e0a99604403c3f69cde6b18505058812292413fbfc0205555a400a32ccf9515",
+   "titolo": "Allegati: zonizzazione territoriale, tabella fasce, requisiti abitazione, attest - ALL_4_ATTESTAZIONE RISPONDENZA CANONE CONCORDATO"
+  },
+  "https://www.comune.cagliari.it/portale/protected/259287/0/def/ref/DOC259279/#ALL_5_ATTESTAZONE BILATERALE RISPONDENZA MOTIVI TRANSITORIETA'.pdf": {
+   "caratteri": 1751,
+   "codice_istat": "092009",
+   "comune": "Cagliari",
+   "file_testo": "comuni/092009/allegati_zonizzazione_territoriale_tabella_fasce_requisiti_a_f6942a.txt",
+   "metodo": "ocr",
+   "nuovo_dal": "2026-12-19",
+   "righe_fasce": 0,
+   "scaricato": "2026-12-19",
+   "sha256": "673604fb96c8e3fd8d5df9c50bbc7d5fb68ec78329f7f2d323df00e9ab50f4e4",
+   "titolo": "Allegati: zonizzazione territoriale, tabella fasce, requisiti abitazione, attest - ALL_5_ATTESTAZONE BILATERALE RISPONDENZA MOTIVI TRANSITORIETA'"
+  },
+  "https://www.comune.cagliari.it/portale/protected/259287/0/def/ref/DOC259279/#ALL_6_ELENCO ARREDAMENTI PER LOCAZIONE STUDENTI UNIVERSITARI.pdf": {
+   "caratteri": 2288,
+   "codice_istat": "092009",
+   "comune": "Cagliari",
+   "file_testo": "comuni/092009/allegati_zonizzazione_territoriale_tabella_fasce_requisiti_a_fe637f.txt",
+   "metodo": "ocr",
+   "nuovo_dal": "2026-12-19",
+   "righe_fasce": 0,
+   "scaricato": "2026-12-19",
+   "sha256": "3b10271e9adfe801eba00a388b3681610213b002c7f10c5bd73f44c6968ef1e1",
+   "titolo": "Allegati: zonizzazione territoriale, tabella fasce, requisiti abitazione, attest - ALL_6_ELENCO ARREDAMENTI PER LOCAZIONE STUDENTI UNIVERSITARI"
+  },
+  "https://www.comune.cagliari.it/portale/protected/39346/0/def/ref/DOC259279/": {
+   "caratteri": 26167,
+   "codice_istat": "092009",
+   "comune": "Cagliari",
+   "file_testo": "comuni/092009/modello_contratto_locazione_abitativa_allegato_dm_16_gennaio_8b1dba.txt",
+   "metodo": "testo",
+   "nuovo_dal": "2026-12-19",
+   "righe_fasce": 0,
+   "scaricato": "2026-12-19",
+   "sha256": "c85f1e34827a998fc0063eac78646eaddcf8050ebd2ed35567215812092898b9",
+   "titolo": "Modello contratto locazione abitativa (allegato DM 16 gennaio 2017)"
+  },
+  "https://www.comune.cagliari.it/portale/protected/39347/0/def/ref/DOC259279/": {
+   "caratteri": 24561,
+   "codice_istat": "092009",
+   "comune": "Cagliari",
+   "file_testo": "comuni/092009/modello_contratto_locazione_studenti_universitari_allegato_d_be32d4.txt",
+   "metodo": "testo",
+   "nuovo_dal": "2026-12-19",
+   "righe_fasce": 0,
+   "scaricato": "2026-12-19",
+   "sha256": "a5ee6185ff3a4d341af37eef3c97f9a9e7e3101888b8065eab24191de369bcf4",
+   "titolo": "Modello contratto locazione studenti universitari (allegato DM 16 gennaio 2017)"
+  },
+  "https://www.comune.cagliari.it/portale/protected/39348/0/def/ref/DOC259279/": {
+   "caratteri": 26756,
+   "codice_istat": "092009",
+   "comune": "Cagliari",
+   "file_testo": "comuni/092009/modello_contratto_locazione_transitoria_allegato_dm_16_genna_0db9e7.txt",
+   "metodo": "testo",
+   "nuovo_dal": "2026-12-19",
+   "righe_fasce": 0,
+   "scaricato": "2026-12-19",
+   "sha256": "eae3c2c67a050549b5e711b15848ef2dbfc4a51c0ca07408011f3dcdaebc55e8",
+   "titolo": "Modello contratto locazione transitoria (allegato DM 16 gennaio 2017)"
+  },
   "https://www.regione.calabria.it/wp-content/uploads/2025/12/Accordo_territoriale_e_allegati.pdf": {
    "caratteri": 145990,
    "codice_istat": "080063",
@@ -193,5 +337,5 @@
    "titolo": "Accordo_territoriale_e_allegati.pdf"
   }
  },
- "ultimo_controllo": "2026-12-19T08:35:38+00:00"
+ "ultimo_controllo": "2026-12-19T09:37:51+00:00"
 }

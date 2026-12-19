@@ -11,12 +11,14 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import json
 import re
 import subprocess
 import sys
 import tempfile
 import time
+import zipfile
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, unquote
@@ -29,7 +31,7 @@ DATI = BASE / "dati"
 STATO = DATI / "stato.json"
 OGGI = date.today()
 PAROLE_LINK = ("accordo", "canone concordato", "canone-concordato", "concordat", "allegat", "fasce", "zone",
-               "locazion", "tabell")
+               "zonizz", "tabell")
 # User-Agent breve: alcuni siti (per esempio la Regione Marche) servono una pagina diversa a quello completo di Chrome
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 S = requests.Session()
@@ -89,7 +91,7 @@ def trova_pdf(cfg: dict) -> list[dict]:
             testo = " ".join(a.get_text(" ").split())
             tl = (testo + " " + unquote(href)).lower()
             pdf = href.lower().split("?")[0].endswith(".pdf") or "download" in href.lower() \
-                or "/documents/" in href.lower() or "ocmultibinary" in href.lower()
+                or "/documents/" in href.lower() or "ocmultibinary" in href.lower() or "/protected/" in href.lower()
             if pdf and any(k in tl for k in PAROLE_LINK):
                 trovati.setdefault(href, {"url": href, "testo": testo or unquote(Path(urlparse(href).path).name)})
     return list(trovati.values())
@@ -105,7 +107,7 @@ def testo_pdf(b: bytes) -> tuple[str, str]:
         pagine = re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(pdf)], capture_output=True,
                                                              timeout=60).stdout.decode("utf-8", "replace"))
         n_pag = int(pagine.group(1)) if pagine else 1
-        if len(re.sub(r"\s", "", t)) > 300 * n_pag:  # almeno 300 caratteri per pagina: PDF con testo vero
+        if len(re.sub(r"\s", "", t)) > 100 * n_pag:  # almeno 100 caratteri per pagina: PDF con testo vero
             return t, "testo"
         subprocess.run(["pdftoppm", "-r", "200", "-l", "40", "-png", str(pdf), str(Path(d) / "p")],
                        capture_output=True, timeout=1200)
@@ -116,7 +118,7 @@ def testo_pdf(b: bytes) -> tuple[str, str]:
         return "\n\f".join(pezzi), "ocr"
 
 
-RE_NUM = re.compile(r"(?<![\d.,])(\d{1,3},\d{1,2})(?![\d.,])")
+RE_NUM = re.compile(r"(?<![\d.,])(\d{1,3},\d{1,2}|\d{1,3}(?=\s*€))(?![\d.,])")  # 8,50 oppure 97 €
 RE_ZONA = re.compile(r"\b(zona|microzona|area|fascia|sub-?fascia|quartiere)\b", re.I)
 
 
@@ -128,7 +130,7 @@ def fasce_lette(testo: str) -> list[dict]:
         r = " ".join(riga.split())
         if not r:
             continue
-        if RE_ZONA.search(r) and len(r) < 120 and not RE_NUM.search(r):
+        if (RE_ZONA.search(r) or re.match(r"(?i)^contratti\b", r)) and len(r) < 120 and not RE_NUM.search(r):
             zona = r
         nums = [float(n.replace(",", ".")) for n in RE_NUM.findall(r)]
         mese = [n for n in nums if 1 <= n <= 40]
@@ -144,6 +146,32 @@ def fasce_lette(testo: str) -> list[dict]:
 def nome_file(s: str) -> str:
     s = re.sub(r"[^A-Za-z0-9]+", "_", unquote(s)).strip("_").lower()
     return (s[:80] or "documento")
+
+
+def registra(stato: dict, cod: str, cfg: dict, url: str, titolo: str, b: bytes) -> None:
+    """Salva testo e fasce lette di un PDF e lo annota in stato.json."""
+    impronta = hashlib.sha256(b).hexdigest()
+    prec = stato["file"].get(url, {})
+    if prec.get("sha256") == impronta:
+        return
+    testo, metodo = testo_pdf(b)
+    base = nome_file(Path(urlparse(url.split("#")[-1] if "#" in url else url).path).stem)
+    if "/protected/" in url or len(base) < 6 or base.startswith("doc"):
+        # indirizzi senza nome del file (per esempio /portale/protected/259287/...): nome dal testo del link
+        base = nome_file(titolo)[:60] + "_" + hashlib.sha256(url.encode()).hexdigest()[:6]
+    cartella = DATI / "comuni" / cod
+    cartella.mkdir(parents=True, exist_ok=True)
+    (cartella / f"{base}.txt").write_text(testo, encoding="utf-8")
+    fasce = fasce_lette(testo)
+    with (cartella / f"{base}_fasce_lette.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["zona", "riga", "valori", "minimo", "massimo"], delimiter=";")
+        w.writeheader()
+        w.writerows(fasce)
+    stato["file"][url] = {"codice_istat": cod, "comune": cfg["comune"], "titolo": titolo[:200],
+                          "file_testo": f"comuni/{cod}/{base}.txt", "metodo": metodo, "caratteri": len(testo),
+                          "righe_fasce": len(fasce), "sha256": impronta, "scaricato": str(OGGI),
+                          "nuovo_dal": prec.get("nuovo_dal") or str(OGGI)}
+    print(f"  {titolo[:70]}: {len(testo)} caratteri ({metodo}), {len(fasce)} righe di fasce")
 
 
 def main() -> int:
@@ -166,27 +194,29 @@ def main() -> int:
             if r is None:
                 continue
             b = r.content
-            if b[:4] != b"%PDF":
-                continue
             impronta = hashlib.sha256(b).hexdigest()
-            prec = stato["file"].get(c["url"], {})
-            if prec.get("sha256") == impronta:
+            if stato["file"].get(c["url"], {}).get("sha256") == impronta:
                 continue
-            testo, metodo = testo_pdf(b)
-            base = nome_file(Path(urlparse(c["url"]).path).stem)
-            cartella = DATI / "comuni" / cod
-            cartella.mkdir(parents=True, exist_ok=True)
-            (cartella / f"{base}.txt").write_text(testo, encoding="utf-8")
-            fasce = fasce_lette(testo)
-            with (cartella / f"{base}_fasce_lette.csv").open("w", encoding="utf-8", newline="") as f:
-                w = csv.DictWriter(f, fieldnames=["zona", "riga", "valori", "minimo", "massimo"], delimiter=";")
-                w.writeheader()
-                w.writerows(fasce)
-            stato["file"][c["url"]] = {"codice_istat": cod, "comune": cfg["comune"], "titolo": c["testo"][:200],
-                                       "file_testo": f"comuni/{cod}/{base}.txt", "metodo": metodo,
-                                       "caratteri": len(testo), "righe_fasce": len(fasce), "sha256": impronta,
-                                       "scaricato": str(OGGI), "nuovo_dal": prec.get("nuovo_dal") or str(OGGI)}
-            print(f"  {c['testo'][:70]}: {len(testo)} caratteri ({metodo}), {len(fasce)} righe di fasce")
+            documenti = []  # (indirizzo, titolo, pdf)
+            if b[:4] == b"%PDF":
+                documenti.append((c["url"], c["testo"], b))
+            elif b[:2] == b"PK":  # archivio ZIP di allegati (per esempio Cagliari): si leggono i PDF dentro
+                try:
+                    with zipfile.ZipFile(io.BytesIO(b)) as z:
+                        for info in z.infolist():
+                            if info.filename.lower().endswith(".pdf") and info.file_size < 100 * 1024 * 1024:
+                                documenti.append((f"{c['url']}#{info.filename}",
+                                                  f"{c['testo'][:80]} - {Path(info.filename).stem}", z.read(info)))
+                except zipfile.BadZipFile:
+                    pass
+            if not documenti:
+                continue
+            if b[:2] == b"PK":  # l'archivio si annota a parte, così al prossimo giro si salta se è uguale
+                stato["file"][c["url"]] = {"codice_istat": cod, "comune": cfg["comune"], "titolo": c["testo"][:200],
+                                           "file_testo": "", "metodo": "zip", "caratteri": 0, "righe_fasce": 0,
+                                           "sha256": impronta, "scaricato": str(OGGI), "nuovo_dal": str(OGGI)}
+            for url_doc, titolo, pdf in documenti:
+                registra(stato, cod, cfg, url_doc, titolo, pdf)
         stato["ultimo_controllo"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         STATO.parent.mkdir(parents=True, exist_ok=True)
         STATO.write_text(json.dumps(stato, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
@@ -199,7 +229,7 @@ def main() -> int:
                         i["righe_fasce"], i["scaricato"]])
     verificate = DATI / "fasce_verificate.csv"
     if not verificate.exists():
-        verificate.write_text("codice_istat;comune;accordo_del;zona;subfascia;euro_mq_mese_min;euro_mq_mese_max;"
+        verificate.write_text("codice_istat;comune;accordo_del;tipo_contratto;zona;subfascia;minimo;massimo;unita;"
                               "fonte_url;verificato_il\n", encoding="utf-8")
     return 0
 

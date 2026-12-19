@@ -10,7 +10,8 @@
  "015146": {
   "comune": "Milano",
   "pagine": [
-   "https://www.comune.milano.it/aree-tematiche/casa/affitto-accessibile/canone-concordato"
+   "https://www.comune.milano.it/aree-tematiche/casa/affitto-accessibile/canone-concordato",
+   "https://www.comune.milano.it/en/aree-tematiche/casa/affitto-accessibile/canone-concordato"
   ],
   "file": []
  },
@@ -67,9 +68,13 @@
  },
  "092009": {
   "comune": "Cagliari",
-  "pagine": [],
-  "file": [],
-  "_da_trovare": "accordo del marzo 2026: manca l'indirizzo ufficiale del PDF"
+  "pagine": [
+   "https://www.comune.cagliari.it/portale/page/it/accordo_territoriale_sulle_locazioni_abitative__legge_4311998_e_modelli_per_i_contratti__anno_2026?contentId=DOC259279"
+  ],
+  "file": [
+   "https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf"
+  ],
+  "_nota": "accordo del 26/03/2026, valido fino a marzo 2029 (delibera di Giunta n. 102 del 22/04/2026)"
  },
  "058091": {
   "comune": "Roma",

@@ -1,1 +1,85 @@
-codice_istat;comune;accordo_del;zona;subfascia;euro_mq_mese_min;euro_mq_mese_max;fonte_url;verificato_il
+codice_istat;comune;accordo_del;tipo_contratto;zona;subfascia;minimo;massimo;unita;fonte_url;verificato_il
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Centro Storico;A;72;97;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Centro Storico;B;61;71;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Centro Storico;C;44;60;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Semicentro 1;A;79;106;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Semicentro 1;B;67;78;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Semicentro 1;C;52;66;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Semicentro 2;A;72;97;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Semicentro 2;B;61;71;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Semicentro 2;C;47;60;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Semicentro 3;A;87;117;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Semicentro 3;B;74;86;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Semicentro 3;C;56;72;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Semicentro 4;A;62;84;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Semicentro 4;B;53;61;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Semicentro 4;C;41;52;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Periferica 1;A;65;90;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Periferica 1;B;56;64;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Periferica 1;C;44;55;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Periferica 2;A;68;92;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Periferica 2;B;59;67;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;3+2, transitori e studenti universitari;Periferica 2;C;47;58;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Centro Storico;A;76;101;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Centro Storico;B;64;75;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Centro Storico;C;46;63;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Semicentro 1;A;83;111;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Semicentro 1;B;70;82;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Semicentro 1;C;54;69;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Semicentro 2;A;76;101;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Semicentro 2;B;64;75;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Semicentro 2;C;50;63;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Semicentro 3;A;92;123;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Semicentro 3;B;77;91;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Semicentro 3;C;59;76;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Semicentro 4;A;65;88;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Semicentro 4;B;55;64;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Semicentro 4;C;43;54;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Periferica 1;A;68;95;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Periferica 1;B;59;67;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Periferica 1;C;46;57;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Periferica 2;A;71;97;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Periferica 2;B;62;70;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;4+2;Periferica 2;C;49;61;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Centro Storico;A;78;103;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Centro Storico;B;65;76;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Centro Storico;C;47;64;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Semicentro 1;A;85;113;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Semicentro 1;B;71;84;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Semicentro 1;C;55;70;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Semicentro 2;A;78;103;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Semicentro 2;B;65;76;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Semicentro 2;C;50;64;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Semicentro 3;A;94;126;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Semicentro 3;B;79;92;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Semicentro 3;C;60;78;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Semicentro 4;A;66;89;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Semicentro 4;B;56;65;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Semicentro 4;C;44;55;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Periferica 1;A;69;96;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Periferica 1;B;60;68;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Periferica 1;C;47;59;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Periferica 2;A;72;98;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Periferica 2;B;63;71;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;5+2;Periferica 2;C;50;62;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Centro Storico;A;81;108;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Centro Storico;B;68;80;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Centro Storico;C;49;67;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Semicentro 1;A;89;118;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Semicentro 1;B;75;88;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Semicentro 1;C;58;73;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Semicentro 2;A;81;108;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Semicentro 2;B;68;80;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Semicentro 2;C;53;67;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Semicentro 3;A;98;131;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Semicentro 3;B;82;97;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Semicentro 3;C;63;81;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Semicentro 4;A;69;94;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Semicentro 4;B;59;68;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Semicentro 4;C;46;58;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Periferica 1;A;72;101;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Periferica 1;B;62;71;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Periferica 1;C;49;61;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Periferica 2;A;76;103;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Periferica 2;B;66;74;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
+092009;Cagliari;2026-03-26;6+2 e oltre;Periferica 2;C;52;65;euro/mq/anno;https://www.apcisardegna.it/wp-content/uploads/2026/03/ACCORDO-TERRITORIALE-SITO-APCI.pdf;2026-12-19
