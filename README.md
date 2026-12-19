@@ -19,6 +19,8 @@ Ogni accordo è scritto in modo diverso: zone con nomi o con mappe, subfasce, va
 
 Le fasce di Cagliari (accordo del 26/03/2026) sono già verificate: lette dal PDF di APCI e confrontate con l'allegato del Comune.
 
+Napoli ha due accordi validi insieme, controllati sulle pagine originali (allegato B): quello del 05/05/2025 (Confproprietà, Unsicasa e altri) e quello del 24/07/2025 (Confedilizia, SUNIA e altri). Tutti e due dividono la città in 7 aree omogenee con un minimo e un massimo in €/m² all'anno, validi per tutti i tipi di contratto. Dentro la banda ci sono 4 fasce (1–25%, 26–50%, 51–75%, 76–100% tra minimo e massimo) scelte in base a quanti dei 20 elementi caratteristici ha la casa; le maggiorazioni (durata oltre 3 anni, arredo, vista) sono diverse nei due accordi e restano nei testi. L'elenco delle strade di ogni area (allegato A) è nel testo dell'accordo e va ancora trasformato in dati.
+
 In uno stesso comune possono valere più accordi, firmati da associazioni diverse: tutti i documenti trovati vengono salvati.
 
 ## Come funziona
