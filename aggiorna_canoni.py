@@ -46,6 +46,17 @@ _proxy_host: dict[str, dict] = {}
 _proxy_elenco: list[str] = []
 
 
+def carica_proxy() -> None:
+    if _proxy_elenco:
+        return
+    for u in PROXY_ELENCHI:
+        try:
+            _proxy_elenco.extend(x.strip().replace("socks5://", "socks5h://")
+                                 for x in requests.get(u, timeout=60).text.split() if "://" in x)
+        except requests.RequestException:
+            pass
+
+
 def get(url: str, timeout: int = 120) -> requests.Response | None:
     """GET diretto; se il sito rifiuta i server di GitHub prova i proxy pubblici italiani (traffico HTTPS
     con verifica del certificato: il proxy fa solo da tunnel)."""
@@ -61,13 +72,7 @@ def get(url: str, timeout: int = 120) -> requests.Response | None:
         except requests.RequestException:
             pass
         time.sleep(3)
-    if not _proxy_elenco:
-        for u in PROXY_ELENCHI:
-            try:
-                _proxy_elenco.extend(x.strip().replace("socks5://", "socks5h://")
-                                     for x in requests.get(u, timeout=60).text.split() if "://" in x)
-            except requests.RequestException:
-                pass
+    carica_proxy()
     for p in _proxy_elenco[:60]:
         prox = {"http": p, "https": p}
         try:
@@ -185,24 +190,58 @@ def slug(t: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", t.lower().replace("'", "")).strip("-")
 
 
+def get_leggero(url: str) -> requests.Response | None:
+    """Per le sitemap: un tentativo diretto e, se il sito rifiuta GitHub, al massimo 10 proxy, una volta sola
+    per sito (poi si usa quello che ha funzionato). Così un sito lento o chiuso non blocca il giro."""
+    host = urlparse(url).netloc
+    try:
+        r = S.get(url, timeout=(10, 60), proxies=_proxy_host.get(host, {}))
+        if r.status_code == 200:
+            return r
+        if r.status_code in (404, 410) or host in _proxy_host or host in _proxy_provati:
+            return None
+    except requests.RequestException:
+        if host in _proxy_host or host in _proxy_provati:
+            return None
+    _proxy_provati.add(host)
+    carica_proxy()
+    for p in _proxy_elenco[:10]:
+        prox = {"http": p, "https": p}
+        try:
+            r = S.get(url, timeout=(8, 60), proxies=prox)
+            if r.status_code == 200:
+                _proxy_host[host] = prox
+                return r
+        except requests.RequestException:
+            continue
+    return None
+
+
+_proxy_provati: set[str] = set()
+
+
 def indirizzi_sitemap(dominio: str, limite_file: int = 300) -> list[tuple[str, str]]:
     """Tutti gli indirizzi delle sitemap di un sito (robots.txt, sitemap.xml, sitemap_index.xml, wp-sitemap.xml),
     con la data di ultima modifica quando c'è. Le sitemap sono pubbliche e fatte apposta per essere lette."""
     base = f"https://{dominio}"
     da_leggere = []
-    r = get(f"{base}/robots.txt", timeout=60)
+    r = get_leggero(f"{base}/robots.txt")
     if r is not None:
         da_leggere += re.findall(r"(?im)^\s*sitemap:\s*(\S+)", r.text)
     da_leggere += [f"{base}/sitemap.xml", f"{base}/sitemap_index.xml", f"{base}/wp-sitemap.xml"]
-    visti, trovati = set(), {}
+    visti, trovati, falliti = set(), {}, 0
     inizio = time.time()
-    while da_leggere and len(visti) < limite_file and time.time() - inizio < 600:
+    while da_leggere and len(visti) < limite_file and time.time() - inizio < 300:
         u = da_leggere.pop(0)
         if u in visti:
             continue
         visti.add(u)
-        r = get(u, timeout=120)
+        r = get_leggero(u)
         if r is None:
+            falliti += 1
+            if falliti >= 5:
+                print(f"    {dominio}: troppi errori, sito saltato per questo giro", flush=True)
+                break
             continue
         b = r.content
         if b[:2] == b"\x1f\x8b":
@@ -217,12 +256,12 @@ def indirizzi_sitemap(dominio: str, limite_file: int = 300) -> list[tuple[str, s
             loc = re.search(r"<loc>\s*(.*?)\s*</loc>", blocco)
             if not loc:
                 continue
-            indirizzo = loc.group(1).replace("&amp;", "&")
+            indirizzo = re.sub(r"^<!\[CDATA\[|\]\]>$", "", loc.group(1).strip()).replace("&amp;", "&")
             if "<sitemapindex" in t:
                 da_leggere.append(indirizzo)
             else:
                 lm = re.search(r"<lastmod>\s*(.*?)\s*</lastmod>", blocco)
-                trovati[indirizzo] = lm.group(1)[:10] if lm else ""
+                trovati[indirizzo] = re.sub(r"^<!\[CDATA\[", "", lm.group(1))[:10] if lm else ""
     return list(trovati.items())
 
 
