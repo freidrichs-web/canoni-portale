@@ -24,6 +24,117 @@ codice_istat;comune;titolo;url;file_testo;metodo;righe_fasce;scaricato
 092009;Cagliari;Modello contratto locazione studenti universitari (allegato DM 16 gennaio 2017);https://www.comune.cagliari.it/portale/protected/39347/0/def/ref/DOC259279/;comuni/092009/modello_contratto_locazione_studenti_universitari_allegato_d_be32d4.txt;testo;0;2026-12-19
 092009;Cagliari;Modello contratto locazione transitoria (allegato DM 16 gennaio 2017);https://www.comune.cagliari.it/portale/protected/39348/0/def/ref/DOC259279/;comuni/092009/modello_contratto_locazione_transitoria_allegato_dm_16_genna_0db9e7.txt;testo;0;2026-12-19
 094023;Isernia;guida-ai-canoni-concordati-isernia-8-febbraio-2023_compressed.pdf;https://isernia-api.municipiumapp.it/s3/3372/allegati/locazione/guida-ai-canoni-concordati-isernia-8-febbraio-2023_compressed.pdf;comuni/094023/guida_ai_canoni_concordati_isernia_8_febbraio_2023_compressed.txt;testo;10;2026-12-18
+063049;Napoli;Napoli;http://www.sunia.info/wp-content/uploads/2015/10/2018-Napoli_AccordoTerritoriale.pdf;comuni/063049/2018_napoli_accordoterritoriale.txt;testo;0;2026-12-19
+063049;Napoli;– Cardito;http://www.sunia.info/wp-content/uploads/2018/05/ACCORDO-CARDITO.pdf;comuni/063049/accordo_cardito.txt;ocr;0;2026-12-19
+063049;Napoli;– Casalnuovo;http://www.sunia.info/wp-content/uploads/2018/05/ACCORDO-CASALNUOVO.pdf;comuni/063049/accordo_casalnuovo.txt;ocr;0;2026-12-19
+063049;Napoli;– Casamicciola;http://www.sunia.info/wp-content/uploads/2018/05/ACCORDO-CASAMICCIOLA.pdf;comuni/063049/accordo_casamicciola.txt;ocr;0;2026-12-19
+063049;Napoli;– Massa di Somma;http://www.sunia.info/wp-content/uploads/2018/05/ACCORDO-MASSA-DI-SOMMA.pdf;comuni/063049/accordo_massa_di_somma.txt;ocr;0;2026-12-19
+063049;Napoli;– Melito;http://www.sunia.info/wp-content/uploads/2018/05/ACCORDO-MELITO-DI-NAPOLI.pdf;comuni/063049/accordo_melito_di_napoli.txt;ocr;0;2026-12-19
+063049;Napoli;– Qualiano;http://www.sunia.info/wp-content/uploads/2018/05/ACCORDO-QUALIANO.pdf;comuni/063049/accordo_qualiano.txt;ocr;0;2026-12-19
+063049;Napoli;– Quarto;http://www.sunia.info/wp-content/uploads/2018/05/ACCORDO-QUARTO.pdf;comuni/063049/accordo_quarto.txt;ocr;0;2026-12-19
+063049;Napoli;– Sant’Antonio Abate;http://www.sunia.info/wp-content/uploads/2018/05/ACCORDO-SANTANTONIO-ABATE.pdf;comuni/063049/accordo_santantonio_abate.txt;ocr;0;2026-12-19
+063049;Napoli;– Striano;http://www.sunia.info/wp-content/uploads/2018/05/ACCORDO-STRIANO.pdf;comuni/063049/accordo_striano.txt;ocr;0;2026-12-19
+063049;Napoli;– Torre del Greco;http://www.sunia.info/wp-content/uploads/2018/05/accordo-torre_greco.pdf;comuni/063049/accordo_torre_greco.txt;ocr;0;2026-12-19
+063049;Napoli;– Afragola;http://www.sunia.info/wp-content/uploads/2018/05/accordo.afragola.pdf;comuni/063049/accordo_afragola.txt;ocr;0;2026-12-19
+063049;Napoli;– Calvizzano;http://www.sunia.info/wp-content/uploads/2018/05/accordo_calvizzano.pdf;comuni/063049/accordo_calvizzano.txt;ocr;0;2026-12-19
+063049;Napoli;– Portici;http://www.sunia.info/wp-content/uploads/2018/05/accordo_portici.pdf;comuni/063049/accordo_portici.txt;ocr;0;2026-12-19
+063049;Napoli;– Sant’Antimo;http://www.sunia.info/wp-content/uploads/2018/05/accordo_santantimo.pdf;comuni/063049/accordo_santantimo.txt;ocr;0;2026-12-19
+063049;Napoli;– Villaricca;http://www.sunia.info/wp-content/uploads/2018/05/accordo_villaricca.pdf;comuni/063049/accordo_villaricca.txt;ocr;0;2026-12-19
+063049;Napoli;– Brusciano;http://www.sunia.info/wp-content/uploads/2018/05/brusciano-accordo.pdf;comuni/063049/brusciano_accordo.txt;ocr;0;2026-12-19
+063049;Napoli;– Capri;http://www.sunia.info/wp-content/uploads/2018/05/capri-accordo.pdf;comuni/063049/capri_accordo.txt;ocr;0;2026-12-19
+063049;Napoli;– Frattaminore;http://www.sunia.info/wp-content/uploads/2018/05/frattaminore-accordo.pdf;comuni/063049/frattaminore_accordo.txt;ocr;0;2026-12-19
+063049;Napoli;– Giugliano;http://www.sunia.info/wp-content/uploads/2018/05/giugliano-accordo.pdf;comuni/063049/giugliano_accordo.txt;ocr;0;2026-12-19
+063049;Napoli;– Lacco ameno;http://www.sunia.info/wp-content/uploads/2018/05/lacco-ameno-accordo.pdf;comuni/063049/lacco_ameno_accordo.txt;ocr;0;2026-12-19
+063049;Napoli;– Marano;http://www.sunia.info/wp-content/uploads/2018/05/marano-accordo.pdf;comuni/063049/marano_accordo.txt;ocr;0;2026-12-19
+063049;Napoli;– Pompei;http://www.sunia.info/wp-content/uploads/2018/05/pompei-accordo.pdf;comuni/063049/pompei_accordo.txt;ocr;0;2026-12-19
+063049;Napoli;– Pozzuoli;http://www.sunia.info/wp-content/uploads/2018/05/pozzuoli-accordo.pdf;comuni/063049/pozzuoli_accordo.txt;ocr;0;2026-12-19
+063049;Napoli;– Sant’Agnello;http://www.sunia.info/wp-content/uploads/2019/01/AccordoTerritorialeconDeposito_SantAgnello.pdf;comuni/063049/accordoterritorialecondeposito_santagnello.txt;ocr;0;2026-12-19
+063049;Napoli;– Somma Vesuviana;http://www.sunia.info/wp-content/uploads/2019/01/AccordoTerritorialeconDeposito_Somma_Vesuviana.pdf;comuni/063049/accordoterritorialecondeposito_somma_vesuviana.txt;ocr;0;2026-12-19
+063049;Napoli;– Torre Annunziata;http://www.sunia.info/wp-content/uploads/2019/01/AccordoTerritorialeconDeposito_Torre_Annunziata.pdf;comuni/063049/accordoterritorialecondeposito_torre_annunziata.txt;ocr;0;2026-12-19
+063049;Napoli;– Bacoli;http://www.sunia.info/wp-content/uploads/2019/01/accordo-bacoli-e-verbale-deposito.pdf;comuni/063049/accordo_bacoli_e_verbale_deposito.txt;ocr;0;2026-12-19
+063049;Napoli;– Marigliano;http://www.sunia.info/wp-content/uploads/2019/01/accordo-territoriale_Marigliano.pdf;comuni/063049/accordo_territoriale_marigliano.txt;ocr;0;2026-12-19
+063049;Napoli;– Pomigliano;http://www.sunia.info/wp-content/uploads/2019/01/accordo-territoriale_pomigliano.pdf;comuni/063049/accordo_territoriale_pomigliano.txt;ocr;0;2026-12-19
+063049;Napoli;– San Gennaro Vesuviano;http://www.sunia.info/wp-content/uploads/2019/01/accordo-territoriale_san_gennaro_vesuviano.pdf;comuni/063049/accordo_territoriale_san_gennaro_vesuviano.txt;testo;0;2026-12-19
+063049;Napoli;– Acerra;http://www.sunia.info/wp-content/uploads/2019/02/ACCORDO-E-verbale-deposito-ACERRA.pdf;comuni/063049/accordo_e_verbale_deposito_acerra.txt;ocr;0;2026-12-19
+063049;Napoli;– Barano;http://www.sunia.info/wp-content/uploads/2019/02/ACCORDO_BARANO.pdf;comuni/063049/accordo_barano.txt;ocr;0;2026-12-19
+063049;Napoli;– Forio;http://www.sunia.info/wp-content/uploads/2019/02/ACCORDO_FORIO.pdf;comuni/063049/accordo_forio.txt;ocr;0;2026-12-19
+063049;Napoli;– Ischia;http://www.sunia.info/wp-content/uploads/2019/02/ACCORDO_ISCHIA.pdf;comuni/063049/accordo_ischia.txt;ocr;0;2026-12-19
+063049;Napoli;– Procida;http://www.sunia.info/wp-content/uploads/2019/02/ACCORDO_PROCIDA.pdf;comuni/063049/accordo_procida.txt;ocr;0;2026-12-19
+063049;Napoli;– Casoria;http://www.sunia.info/wp-content/uploads/2019/02/AccordoTerritoriale_Casoria.pdf;comuni/063049/accordoterritoriale_casoria.txt;ocr;0;2026-12-19
+063049;Napoli;– Cercola;http://www.sunia.info/wp-content/uploads/2019/02/AccordoTerritoriale_Cercola.pdf;comuni/063049/accordoterritoriale_cercola.txt;ocr;0;2026-12-19
+063049;Napoli;– San Giorgio a Cremano;http://www.sunia.info/wp-content/uploads/2019/02/AccordoTerritoriale_SanGiorgio2019.pdf;comuni/063049/accordoterritoriale_sangiorgio2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Arzano;http://www.sunia.info/wp-content/uploads/2019/02/AccordoTerritoriale_arzano.pdf;comuni/063049/accordoterritoriale_arzano.txt;ocr;0;2026-12-19
+063049;Napoli;– Frattamaggiore;http://www.sunia.info/wp-content/uploads/2019/02/AccordoTerritoriale_fratttamaggiore2018..pdf;comuni/063049/accordoterritoriale_fratttamaggiore2018.txt;ocr;0;2026-12-19
+063049;Napoli;– Gragnano;http://www.sunia.info/wp-content/uploads/2019/02/AccordoTerritoriale_gragnano2018.pdf;comuni/063049/accordoterritoriale_gragnano2018.txt;ocr;0;2026-12-19
+063049;Napoli;– Castellammare di Stabia;http://www.sunia.info/wp-content/uploads/2019/02/CastellammareDiStabia_AccordoTerritoriale.pdf;comuni/063049/castellammaredistabia_accordoterritoriale.txt;ocr;0;2026-12-19
+063049;Napoli;– Mugnano;http://www.sunia.info/wp-content/uploads/2019/02/accordo_mugnano.pdf;comuni/063049/accordo_mugnano.txt;ocr;0;2026-12-19
+063049;Napoli;– Meta di Sorrento;http://www.sunia.info/wp-content/uploads/2019/03/AccordoTerritoriale_MetadiSorrento.pdf;comuni/063049/accordoterritoriale_metadisorrento.txt;ocr;0;2026-12-19
+063049;Napoli;– Monte di Procida;http://www.sunia.info/wp-content/uploads/2019/03/AccordoTerritoriale_MontediProcida.pdf;comuni/063049/accordoterritoriale_montediprocida.txt;ocr;0;2026-12-19
+063049;Napoli;– Piano di Sorrento;http://www.sunia.info/wp-content/uploads/2019/03/AccordoTerritoriale_PianodiSorrento.pdf;comuni/063049/accordoterritoriale_pianodisorrento.txt;ocr;0;2026-12-19
+063049;Napoli;– Vico Equense;http://www.sunia.info/wp-content/uploads/2019/03/AccordoTerritoriale_Vico-Equense.pdf;comuni/063049/accordoterritoriale_vico_equense.txt;ocr;0;2026-12-19
+063049;Napoli;– Agerola;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Agerola-2019.pdf;comuni/063049/accordoterritoriale_agerola_2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Anacapri;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Anacapri2019.pdf;comuni/063049/accordoterritoriale_anacapri2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Boscotrecase;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Boscotrecase-2019.pdf;comuni/063049/accordoterritoriale_boscotrecase_2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Caivano;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Caivano2019.pdf;comuni/063049/accordoterritoriale_caivano2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Casandrino;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Casandrino-2019.pdf;comuni/063049/accordoterritoriale_casandrino_2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Casavatore;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Casavatore2019.pdf;comuni/063049/accordoterritoriale_casavatore2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Castello di Cisterna;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_CastelloCisterna2019.pdf;comuni/063049/accordoterritoriale_castellocisterna2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Cicciano;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Cicciano-2019.pdf;comuni/063049/accordoterritoriale_cicciano_2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Crispano;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Crispano-2019.pdf;comuni/063049/accordoterritoriale_crispano_2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Ercolano;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Ercolano2019.pdf;comuni/063049/accordoterritoriale_ercolano2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Grumo Nevano;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_GrumoNevano2019.pdf;comuni/063049/accordoterritoriale_grumonevano2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Lettere;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Lettere2019.pdf;comuni/063049/accordoterritoriale_lettere2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Massa Lubrense;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_MassaLubrense2019.pdf;comuni/063049/accordoterritoriale_massalubrense2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Nola;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Nola2019.pdf;comuni/063049/accordoterritoriale_nola2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Ottaviano;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Ottaviano-2019.pdf;comuni/063049/accordoterritoriale_ottaviano_2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Palma Campania;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_PALMA-CAMPANIA-2019.pdf;comuni/063049/accordoterritoriale_palma_campania_2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Pimonte;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Pimonte-2019.pdf;comuni/063049/accordoterritoriale_pimonte_2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Poggiomarino;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Poggiomarino.pdf;comuni/063049/accordoterritoriale_poggiomarino.txt;ocr;0;2026-12-19
+063049;Napoli;– Pollena Trocchia;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_PollenaTrocchia-2019.pdf;comuni/063049/accordoterritoriale_pollenatrocchia_2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Roccarainola;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Roccarainola-2019.pdf;comuni/063049/accordoterritoriale_roccarainola_2019.txt;ocr;0;2026-12-19
+063049;Napoli;– San Giuseppe Vesuviano;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_SanGiuseppeVesuviano2019.pdf;comuni/063049/accordoterritoriale_sangiuseppevesuviano2019.txt;ocr;0;2026-12-19
+063049;Napoli;– San Sebastiano sul Vesuvio;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_SanSebastianoVesuvio2019.pdf;comuni/063049/accordoterritoriale_sansebastianovesuvio2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Santa Maria la Carità;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_SantaMariaLaCarita-2019.pdf;comuni/063049/accordoterritoriale_santamarialacarita_2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Scisciano;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Scisciano-2019.pdf;comuni/063049/accordoterritoriale_scisciano_2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Serrara Fontana;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_SerraraFontana2019.pdf;comuni/063049/accordoterritoriale_serrarafontana2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Sorrento;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Sorrento2019.pdf;comuni/063049/accordoterritoriale_sorrento2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Terzigno;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_TERZIGNO-2019.pdf;comuni/063049/accordoterritoriale_terzigno_2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Tufino;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Tufino-2019.pdf;comuni/063049/accordoterritoriale_tufino_2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Volla;http://www.sunia.info/wp-content/uploads/2019/05/AccordoTerritoriale_Volla-2019.pdf;comuni/063049/accordoterritoriale_volla_2019.txt;ocr;0;2026-12-19
+063049;Napoli;– Carbonara di Nola;http://www.sunia.info/wp-content/uploads/2019/06/AccordoTerritoriale_Carbonara-di-Nola2019.pdf;comuni/063049/accordoterritoriale_carbonara_di_nola2019.txt;ocr;0;2026-12-19
+063049;Napoli;Accordo_Territoriale_24_07_2025_251001_124425__1_;https://static-www.comune.napoli.it/wp-content/uploads/2022/11/Accordo_Territoriale_24_07_2025_251001_124425__1_.pdf;comuni/063049/accordo_territoriale_24_07_2025_251001_124425_1.txt;ocr;0;2026-12-19
+063049;Napoli;Accordo_Territoriale__per_la_citt___di_Napoli (5)_signed2 (2);https://static-www.comune.napoli.it/wp-content/uploads/2022/11/Accordo_Territoriale__per_la_citt___di_Napoli-5_signed2-2.pdf;comuni/063049/accordo_territoriale_per_la_citt_di_napoli_5_signed2_2.txt;ocr;7;2026-12-19
+063049;Napoli;accordo_territoriale_napoli.pdf2_5__agg._al_30_04_24.pdf;https://static-www.comune.napoli.it/wp-content/uploads/2025/06/accordo_territoriale_napoli.pdf2_5__agg._al_30_04_24.pdf;comuni/063049/accordo_territoriale_napoli_pdf2_5_agg_al_30_04_24.txt;ocr;0;2026-12-19
+063049;Napoli;Accordo Territoriale Napoli 24.07.2025;https://www.confedilizia.it/wp-content/uploads/2025/10/Accordo-Territoriale-Napoli-24.07.2025.pdf;comuni/063049/accordo_territoriale_napoli_24_07_2025.txt;ocr;0;2026-12-19
 052022;Poggibonsi (e comuni della Valdelsa senese);accordo-territoriale-locazione-abitativa.pdf;https://poggibonsi-api.municipiumapp.it/s3/5312/allegati/sostegno-abitativo/accordo-territoriale-locazioni-abitative/accordo-territoriale-locazione-abitativa.pdf;comuni/052022/accordo_territoriale_locazione_abitativa.txt;testo;5;2026-12-18
+092051;Quartu Sant'Elena;SCARICA ALLEGATO;https://www.apcisardegna.it/wp-content/uploads/2021/04/Testo_Accordo_Territoriale_Quartu.pdf;comuni/092051/testo_accordo_territoriale_quartu.txt;testo;24;2026-12-19
 080063;Reggio Calabria;Accordo_territoriale_e_allegati.pdf;https://www.regione.calabria.it/wp-content/uploads/2025/12/Accordo_territoriale_e_allegati.pdf;comuni/080063/accordo_territoriale_e_allegati.txt;testo;3;2026-12-18
+001272;Torino;Gli allegati;http://www.sunia.info/wp-content/uploads/2015/10/AccTorino_allegati2017.pdf;comuni/001272/acctorino_allegati2017.txt;ocr;21;2026-12-19
+001272;Torino;– Settimo Torinese;http://www.sunia.info/wp-content/uploads/2015/10/Accordo-Territoriale-2016-Settimo-T.se_.pdf;comuni/001272/accordo_territoriale_2016_settimo_t_se.txt;ocr;12;2026-12-19
+001272;Torino;– Pecetto;http://www.sunia.info/wp-content/uploads/2019/02/Accordo-PECETTO.pdf;comuni/001272/accordo_pecetto.txt;ocr;5;2026-12-19
+001272;Torino;– Santena;http://www.sunia.info/wp-content/uploads/2019/02/Accordo-SANTENA.pdf;comuni/001272/accordo_santena.txt;ocr;5;2026-12-19
+001272;Torino;– Chieri;http://www.sunia.info/wp-content/uploads/2019/02/Accordo-teritoriale-CHIERI.pdf;comuni/001272/accordo_teritoriale_chieri.txt;ocr;20;2026-12-19
+001272;Torino;– Baldissero Torinese;http://www.sunia.info/wp-content/uploads/2019/02/Accordo-territoriale-BALDISSERO.pdf;comuni/001272/accordo_territoriale_baldissero.txt;ocr;5;2026-12-19
+001272;Torino;gli allegati;http://www.sunia.info/wp-content/uploads/2019/02/Altri-allegati-BALDISSERO.pdf;comuni/001272/altri_allegati_baldissero.txt;ocr;0;2026-12-19
+001272;Torino;gli allegati;http://www.sunia.info/wp-content/uploads/2019/02/Altri-allegati-PECETTO.pdf;comuni/001272/altri_allegati_pecetto.txt;ocr;0;2026-12-19
+001272;Torino;gli allegati;http://www.sunia.info/wp-content/uploads/2019/02/Altri-allegati-SANTENA.pdf;comuni/001272/altri_allegati_santena.txt;ocr;0;2026-12-19
+001272;Torino;allegati da 4 a 6;http://www.sunia.info/wp-content/uploads/2019/02/all4-5-6_chieri.pdf;comuni/001272/all4_5_6_chieri.txt;ocr;0;2026-12-19
+001272;Torino;allegati da 7 a 10;http://www.sunia.info/wp-content/uploads/2019/02/all7-a10_chieri.pdf;comuni/001272/all7_a10_chieri.txt;ocr;0;2026-12-19
+001272;Torino;– Moncalieri;http://www.sunia.info/wp-content/uploads/2019/03/Accordo-territoriale_Moncalieri2019.pdf;comuni/001272/accordo_territoriale_moncalieri2019.txt;ocr;21;2026-12-19
+001272;Torino;gli allegati;http://www.sunia.info/wp-content/uploads/2019/03/AccordoTerritoriale-Allegati_LaLoggia2019.pdf;comuni/001272/accordoterritoriale_allegati_laloggia2019.txt;ocr;6;2026-12-19
+001272;Torino;gli allegati;http://www.sunia.info/wp-content/uploads/2019/03/AccordoTerritoriale_Beinasco2019-allegati.pdf;comuni/001272/accordoterritoriale_beinasco2019_allegati.txt;testo;5;2026-12-19
+001272;Torino;– Beinasco;http://www.sunia.info/wp-content/uploads/2019/03/AccordoTerritoriale_Beinasco2019.pdf;comuni/001272/accordoterritoriale_beinasco2019.txt;testo;0;2026-12-19
+001272;Torino;– Collegno;http://www.sunia.info/wp-content/uploads/2019/03/AccordoTerritoriale_Collegno2019.pdf;comuni/001272/accordoterritoriale_collegno2019.txt;testo;0;2026-12-19
+001272;Torino;– Grugliasco;http://www.sunia.info/wp-content/uploads/2019/03/AccordoTerritoriale_Grugliasco2019.pdf;comuni/001272/accordoterritoriale_grugliasco2019.txt;ocr;5;2026-12-19
+001272;Torino;– La Loggia;http://www.sunia.info/wp-content/uploads/2019/03/AccordoTerritoriale_LaLoggia-2019.pdf;comuni/001272/accordoterritoriale_laloggia_2019.txt;ocr;0;2026-12-19
+001272;Torino;– Rivoli;http://www.sunia.info/wp-content/uploads/2019/03/AccordoTerritoriale_Rivoli2019.pdf;comuni/001272/accordoterritoriale_rivoli2019.txt;testo;0;2026-12-19
+001272;Torino;allegati da 1 a 4;http://www.sunia.info/wp-content/uploads/2019/03/Allegati1-4_AccordoTerritoriale-Collegno2019.pdf;comuni/001272/allegati1_4_accordoterritoriale_collegno2019.txt;ocr;10;2026-12-19
+001272;Torino;allegati da 5 a 10;http://www.sunia.info/wp-content/uploads/2019/03/Allegati5-10_AccordoTerritoriale-Collegno2019.pdf;comuni/001272/allegati5_10_accordoterritoriale_collegno2019.txt;ocr;0;2026-12-19
+001272;Torino;– Rivalta;http://www.sunia.info/wp-content/uploads/2019/03/rivalta_accordo-territoriale2019.pdf;comuni/001272/rivalta_accordo_territoriale2019.txt;ocr;1;2026-12-19
+001272;Torino;gli allegati;http://www.sunia.info/wp-content/uploads/2019/03/rivalta_allegati-accordo2019.pdf;comuni/001272/rivalta_allegati_accordo2019.txt;ocr;5;2026-12-19
+001272;Torino;– Nichelino;http://www.sunia.info/wp-content/uploads/2019/04/AccordoTerritoriale_Nichelino1Marzo2019.pdf;comuni/001272/accordoterritoriale_nichelino1marzo2019.txt;testo;0;2026-12-19
+001272;Torino;– Bruino;http://www.sunia.info/wp-content/uploads/2019/04/Accordo_Territoriale_Bruino.pdf;comuni/001272/accordo_territoriale_bruino.txt;ocr;0;2026-12-19
+001272;Torino;– Ivrea;http://www.sunia.info/wp-content/uploads/2019/05/ACCORDO_TERRITORIALE_IVREA_01_05_2019.pdf;comuni/001272/accordo_territoriale_ivrea_01_05_2019.txt;ocr;20;2026-12-19
+001272;Torino;Accordo Territoriale Torino 15.4.24;https://www.confedilizia.it/wp-content/uploads/2025/10/Accordo-Territoriale-Torino-15.4.24.pdf;comuni/001272/accordo_territoriale_torino_15_4_24.txt;testo;0;2026-12-19
+001272;Torino;– Vinovo;https://www.sunia.info/wp-content/uploads/2022/07/Accordo-Territoriale-Comune-di-Vinovo-con-allegati.pdf;comuni/001272/accordo_territoriale_comune_di_vinovo_con_allegati.txt;ocr;8;2026-12-19
 102047;Vibo Valentia;accordo_territoriale_vv_e_allegati.pdf;https://amministrazione-trasparente.comune.vibovalentia.vv.it/sites/default/files/accordo_territoriale_vv_e_allegati.pdf;comuni/102047/accordo_territoriale_vv_e_allegati.txt;testo;3;2026-12-18

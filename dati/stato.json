@@ -1284,6 +1284,42 @@
    "sha256": "1b5aa7cd1f8ce34aef7bf8ec5651742130dfc85080b8bde1ebb7d191f7ff2d22",
    "titolo": "accordo-territoriale-locazione-abitativa.pdf"
   },
+  "https://static-www.comune.napoli.it/wp-content/uploads/2022/11/Accordo_Territoriale_24_07_2025_251001_124425__1_.pdf": {
+   "caratteri": 56698,
+   "codice_istat": "063049",
+   "comune": "Napoli",
+   "file_testo": "comuni/063049/accordo_territoriale_24_07_2025_251001_124425_1.txt",
+   "metodo": "ocr",
+   "nuovo_dal": "2026-12-19",
+   "righe_fasce": 0,
+   "scaricato": "2026-12-19",
+   "sha256": "f15b107b8c4982460c10fb15086724cb288c41322afc3610f174a34a45f16328",
+   "titolo": "Accordo_Territoriale_24_07_2025_251001_124425__1_"
+  },
+  "https://static-www.comune.napoli.it/wp-content/uploads/2022/11/Accordo_Territoriale__per_la_citt___di_Napoli-5_signed2-2.pdf": {
+   "caratteri": 53926,
+   "codice_istat": "063049",
+   "comune": "Napoli",
+   "file_testo": "comuni/063049/accordo_territoriale_per_la_citt_di_napoli_5_signed2_2.txt",
+   "metodo": "ocr",
+   "nuovo_dal": "2026-12-19",
+   "righe_fasce": 7,
+   "scaricato": "2026-12-19",
+   "sha256": "f3a7878fac2a54773d41b153ae6fdc2963af13d5c8ad7524d92d0e0b11024f7a",
+   "titolo": "Accordo_Territoriale__per_la_citt___di_Napoli (5)_signed2 (2)"
+  },
+  "https://static-www.comune.napoli.it/wp-content/uploads/2025/06/accordo_territoriale_napoli.pdf2_5__agg._al_30_04_24.pdf": {
+   "caratteri": 51737,
+   "codice_istat": "063049",
+   "comune": "Napoli",
+   "file_testo": "comuni/063049/accordo_territoriale_napoli_pdf2_5_agg_al_30_04_24.txt",
+   "metodo": "ocr",
+   "nuovo_dal": "2026-12-19",
+   "righe_fasce": 0,
+   "scaricato": "2026-12-19",
+   "sha256": "393f68ed64fa9ce62306d3fe588750ef9a943b5ac45c6c24013c230df1293f02",
+   "titolo": "accordo_territoriale_napoli.pdf2_5__agg._al_30_04_24.pdf"
+  },
   "https://www.apcisardegna.it/wp-content/uploads/2021/04/Testo_Accordo_Territoriale_Quartu.pdf": {
    "caratteri": 55010,
    "codice_istat": "092051",
@@ -1665,6 +1701,11 @@
   "058091|https://www.sunia.it/notizie-dai-territori/roma-dai-primi-1500-contratti-a-canone-concordato-appare-evidente-una-riduzione-significativa-dellaffitto-rispetto-ai-canoni-del-libero-mercato-un-primo-giudizio-sul-nuovo-accordo-territori/": "2019-10-09",
   "058091|https://www.sunia.it/notizie/contratti-di-affitto-concordati-rinnovati-gli-accordi-territoriali-di-roma-e-milano-risultato-importante-ma-serve-un-piano-per-la-domanda-debole/": "2019-03-07",
   "058091|https://www.sunia.it/roma-enpam/accordo-territoriale-integrativo-dellaccordo-quadro-nazionale/": "2016-10-11",
+  "063049|https://www.comune.napoli.it/articolo_tematico/urbanistica-patrimonio-politiche-per-la-casa-cimiteri-cittadini/politiche-per-la-casa/accordi-territoriali-sui-canoni-di-locazione-concordati-per-la-citta-di-napoli/": "2025-12-05",
+  "063049|https://www.comune.napoli.it/articolo_tematico/urbanistica-patrimonio-politiche-per-la-casa-cimiteri-cittadini/politiche-per-la-casa/accordi-territoriali-sui-canoni-di-locazione-concordati-per-la-citta-di-napoli/attachment/accordo_territoriale_24_07_2025_251001_124425__1_/": "2025-12-05",
+  "063049|https://www.comune.napoli.it/articolo_tematico/urbanistica-patrimonio-politiche-per-la-casa-cimiteri-cittadini/politiche-per-la-casa/accordi-territoriali-sui-canoni-di-locazione-concordati-per-la-citta-di-napoli/attachment/accordo_territoriale__per_la_citt___di_napoli-5_signed2-2/": "2025-12-05",
+  "063049|https://www.comune.napoli.it/articolo_tematico/urbanistica-patrimonio-politiche-per-la-casa-cimiteri-cittadini/politiche-per-la-casa/accordi-territoriali-sui-canoni-di-locazione-concordati-per-la-citta-di-napoli/attachment/accordo_territoriale_napoli-pdf2_5__agg-_al_30_04_24/": "2025-06-04",
+  "063049|https://www.comune.napoli.it/articolo_tematico/urbanistica-patrimonio-politiche-per-la-casa-cimiteri-cittadini/politiche-per-la-casa/accordi-territoriali-sui-canoni-di-locazione-concordati-per-la-citta-di-napoli/attachment/scaricafile_1_12_2025/": "2025-12-05",
   "063049|https://www.confedilizia.it/sedi-territoriali/campania/confedilizia-napoli/accordo-territoriale-napoli-24-07-2025/": "2025-10-06",
   "063049|https://www.sunia.it/accordi-territoriali/accordi-territoriali-campania/accordi-territoriali-napoli/": "2019-06-05",
   "063049|https://www.sunia.it/iniziative/napoli-accordi-territoriali-per-i-contratti-di-locazione-concordati-incontro-dibattito-venerdi-15-marzo/": "2019-03-11",
@@ -1672,5 +1713,5 @@
   "092051|https://www.apcisardegna.it/documento/accordo-territoriale-comune-di-quartu-santelena/": "2021-04-08",
   "092051|https://www.apcisardegna.it/federproprieta-sigla-a-quartu-santelena-il-protocollo-dintesa-per-le-locazioni-abitative-disagiate/": "2023-05-22"
  },
- "ultimo_controllo": "2026-12-19T11:17:58+00:00"
+ "ultimo_controllo": "2026-12-19T12:16:03+00:00"
 }
