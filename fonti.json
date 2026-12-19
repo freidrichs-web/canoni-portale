@@ -100,9 +100,10 @@
  },
  "063049": {
   "comune": "Napoli",
-  "pagine": [],
+  "pagine": [
+   "https://www.comune.napoli.it/articolo_tematico/urbanistica-patrimonio-politiche-per-la-casa-cimiteri-cittadini/politiche-per-la-casa/accordi-territoriali-sui-canoni-di-locazione-concordati-per-la-citta-di-napoli/"
+  ],
   "file": [],
-  "_da_trovare": "accordi del 29/04/2025 e 05/05/2025: manca l'indirizzo ufficiale del PDF",
   "siti": [
    "www.comune.napoli.it"
   ]
