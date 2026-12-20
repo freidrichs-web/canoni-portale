@@ -28,6 +28,8 @@ from urllib.parse import urljoin, urlparse, unquote
 import requests
 from bs4 import BeautifulSoup
 
+import proxy_it
+
 BASE = Path(__file__).resolve().parent
 DATI = BASE / "dati"
 STATO = DATI / "stato.json"
@@ -38,51 +40,26 @@ PAROLE_LINK = ("accordo", "canone concordato", "canone-concordato", "concordat",
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 S = requests.Session()
 S.headers.update(HEADERS)
-PROXY_ELENCHI = (
-    "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/IT/data.txt",
-    "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport"
-    "&format=text&country=it&timeout=10000",
-)
-_proxy_host: dict[str, dict] = {}
-_proxy_elenco: list[str] = []
-
-
-def carica_proxy() -> None:
-    if _proxy_elenco:
-        return
-    for u in PROXY_ELENCHI:
-        try:
-            _proxy_elenco.extend(x.strip().replace("socks5://", "socks5h://")
-                                 for x in requests.get(u, timeout=60).text.split() if "://" in x)
-        except requests.RequestException:
-            pass
 
 
 def get(url: str, timeout: int = 120) -> requests.Response | None:
-    """GET diretto; se il sito rifiuta i server di GitHub prova i proxy pubblici italiani (traffico HTTPS
-    con verifica del certificato: il proxy fa solo da tunnel)."""
-    host = urlparse(url).netloc
+    """GET tramite i proxy pubblici italiani (proxy_it.py, come in notizie-portale); direttamente solo se nessun
+    proxy risponde. Traffico HTTPS con verifica del certificato: il proxy fa solo da tunnel."""
     for _ in range(2):
         try:
-            r = S.get(url, timeout=timeout, proxies=_proxy_host.get(host, {}))
+            r = proxy_it.get_o_diretto(S, url, timeout_proxy=(8, 60), timeout=timeout)
+        except requests.RequestException:
+            r = None
+        if r is not None:
             if r.status_code == 200:
                 return r
             if r.status_code in (404, 410):
                 print(f"  non trovato ({r.status_code}): {url}")
                 return None
-        except requests.RequestException:
-            pass
+            # rifiuto esplicito del sito (403, 429...): non si aggira cambiando proxy
+            print(f"  risposta {r.status_code} da {url}")
+            return None
         time.sleep(3)
-    carica_proxy()
-    for p in _proxy_elenco[:60]:
-        prox = {"http": p, "https": p}
-        try:
-            r = S.get(url, timeout=(8, 60), proxies=prox)
-            if r.status_code == 200:
-                _proxy_host[host] = prox
-                return r
-        except requests.RequestException:
-            continue
     print(f"  non raggiungibile: {url}")
     return None
 
@@ -252,30 +229,16 @@ def slug(t: str) -> str:
 
 
 def get_leggero(url: str) -> requests.Response | None:
-    """Per le sitemap: un tentativo diretto e, se il sito rifiuta GitHub, al massimo 10 proxy, una volta sola
-    per sito (poi si usa quello che ha funzionato). Così un sito lento o chiuso non blocca il giro."""
+    """Per le sitemap: un solo tentativo, tramite il proxy già in uso e, la prima volta per ogni sito, al massimo
+    10 proxy nuovi, poi direttamente. Così un sito lento o chiuso non blocca il giro."""
     host = urlparse(url).netloc
-    try:
-        r = S.get(url, timeout=(10, 60), proxies=_proxy_host.get(host, {}))
-        if r.status_code == 200:
-            return r
-        if r.status_code in (404, 410) or host in _proxy_host or host in _proxy_provati:
-            return None
-    except requests.RequestException:
-        if host in _proxy_host or host in _proxy_provati:
-            return None
+    nuovi = 0 if host in _proxy_provati else 10
     _proxy_provati.add(host)
-    carica_proxy()
-    for p in _proxy_elenco[:10]:
-        prox = {"http": p, "https": p}
-        try:
-            r = S.get(url, timeout=(8, 60), proxies=prox)
-            if r.status_code == 200:
-                _proxy_host[host] = prox
-                return r
-        except requests.RequestException:
-            continue
-    return None
+    try:
+        r = proxy_it.get_o_diretto(S, url, timeout_proxy=(8, 60), timeout=(10, 60), max_nuovi=nuovi)
+    except requests.RequestException:
+        return None
+    return r if r.status_code == 200 else None
 
 
 _proxy_provati: set[str] = set()

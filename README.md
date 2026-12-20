@@ -30,7 +30,7 @@ In uno stesso comune possono valere più accordi, firmati da associazioni divers
 
 ## Come funziona
 
-Per ogni comune lo script apre le pagine di `fonti.json`, cerca i link ai PDF dell'accordo e degli allegati e scarica solo quelli nuovi o cambiati. Salva il testo (con OCR in italiano se il PDF è una scansione) e prova a leggere le fasce. I PDF non restano nella repo. I siti che rifiutano i server di GitHub vengono raggiunti con proxy pubblici italiani (traffico HTTPS cifrato).
+Per ogni comune lo script apre le pagine di `fonti.json`, cerca i link ai PDF dell'accordo e degli allegati e scarica solo quelli nuovi o cambiati. Salva il testo (con OCR in italiano se il PDF è una scansione) e prova a leggere le fasce. I PDF non restano nella repo. Ogni sito si legge tramite proxy pubblici italiani (elenchi di proxifly, proxyscrape, solproxy, ProxyGenerator e xyzs996, in `proxy_it.py`, come in notizie-portale), e direttamente solo se nessun proxy risponde (traffico HTTPS cifrato, con verifica del certificato).
 
 Per aggiungere un comune: una nuova voce in `fonti.json` con il codice Istat, la pagina ufficiale o l'indirizzo del PDF.
 
