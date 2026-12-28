@@ -1356,6 +1356,18 @@
    "sha256": "c75e219535354b8d1b6a03d90658bae53b0c111c507b84187484f85a594d0366",
    "titolo": "Testo dell'Accordo pdf accessibile (278 KB)"
   },
+  "https://www.cittametropolitana.bo.it/sanitasociale/Engine/RAServeFile.php/f/News/ALL._6_Zonizzazione_Comuni_Alta_Tensione_Abitativa.pdf": {
+   "caratteri": 1346,
+   "codice_istat": "037006",
+   "comune": "Bologna",
+   "file_testo": "comuni/037006/all_6_zonizzazione_comuni_alta_tensione_abitativa.txt",
+   "metodo": "ocr",
+   "nuovo_dal": "2026-12-28",
+   "righe_fasce": 0,
+   "scaricato": "2026-12-28",
+   "sha256": "732fcb601c1d8b746f81fa5436bbb0638a8254abf60680cb069a09f4c846e37c",
+   "titolo": "6 - Zonizzazione Comuni Alta Tensione Abitativa (4699 KB)"
+  },
   "https://www.cittametropolitana.bo.it/sanitasociale/Engine/RAServeFile.php/f/News/ALL._A_B_Zonizzazione_Comuni_Non_Alta_Tensione_Abitativa.pdf": {
    "caratteri": 3711,
    "codice_istat": "037006",
@@ -1475,6 +1487,18 @@
    "scaricato": "2026-12-18",
    "sha256": "36b8b5fc431a3949eb6f5dc02e92a6a2abc6488140c7fc3b2c7dee12bcc4b983",
    "titolo": "Verbale di sottoscrizione pdf accessibile (159 KB)"
+  },
+  "https://www.cittametropolitana.bo.it/sanitasociale/Engine/RAServeFile.php/f/News/Zonizzazione_Nuovo_Circondario_Imolese_ALL.8.pdf": {
+   "caratteri": 4438,
+   "codice_istat": "037006",
+   "comune": "Bologna",
+   "file_testo": "comuni/037006/zonizzazione_nuovo_circondario_imolese_all_8.txt",
+   "metodo": "ocr",
+   "nuovo_dal": "2026-12-28",
+   "righe_fasce": 0,
+   "scaricato": "2026-12-28",
+   "sha256": "46cbfd6a78c75e758e0cb97de9a7eb05bfb15f607f9ed74c39be6815d0985335",
+   "titolo": "8 - Zonizzazione Comuni del Circondario Imolese (1433 KB)"
   },
   "https://www.cittametropolitana.bo.it/sanitasociale/Engine/RAServeFile.php/f/News/Zonizzazioni_ALL7.pdf": {
    "caratteri": 4059,
@@ -1713,5 +1737,5 @@
   "092051|https://www.apcisardegna.it/documento/accordo-territoriale-comune-di-quartu-santelena/": "2021-04-08",
   "092051|https://www.apcisardegna.it/federproprieta-sigla-a-quartu-santelena-il-protocollo-dintesa-per-le-locazioni-abitative-disagiate/": "2023-05-22"
  },
- "ultimo_controllo": "2026-12-21T07:39:45+00:00"
+ "ultimo_controllo": "2026-12-28T07:42:26+00:00"
 }
